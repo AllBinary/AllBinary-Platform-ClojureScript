@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPClojureScript</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPClojureScript</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryClojureScriptP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryClojureScriptM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryClojureScriptM</module>        
+
+        <module>../data/DataTableInterfacesClojureScriptM</module>
+        
+        <module>../QueueJavaLibraryClojureScriptM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryClojureScriptM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryClojureScriptM</module>
+
+        <module>../JavaUtilLibraryClojureScriptM</module>
+        <module>../NullInitInfoJavaLibraryClojureScriptM</module>        
+        <module>../InitInfoJavaLibraryClojureScriptM</module>
+        <module>../PreLoaderHttpJavaLibraryClojureScriptM</module>
+        
+        <module>../TagsBaseJavaLibraryClojureScriptM</module>
+        <module>../CustomLoaderJavaLibraryClojureScriptM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryClojureScriptM</module>
+        <module>../logic/data/file/FileJavaLibraryClojureScriptM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryClojureScriptM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryClojureScriptM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryClojureScriptM</module>
+
+        <module>../VisualStyleJavaLibraryClojureScriptM</module>
+
+        <module>../ConfigurationJavaLibraryClojureScriptM</module>
+
+        <module>../VisualTransformBaseJavaLibraryClojureScriptM</module>
+
+        <module>../CategoryBaseJavaLibraryClojureScriptM</module>
+        <module>../CategoryJavaLibraryClojureScriptM</module>
+
+        <module>../UserJavaLibraryClojureScriptM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryClojureScriptM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryClojureScriptM</module>
+        <module>../PaymentGatewayJavaLibraryClojureScriptM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryClojureScriptM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryClojureScriptM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryClojureScriptM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryClojureScriptM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryClojureScriptM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryClojureScriptM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryClojureScriptM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryClojureScriptM</module>
+        <module>../data/EntityVisualTransformJavaLibraryClojureScriptM</module>
+        <module>../data/EntityUserJavaLibraryClojureScriptM</module>
+        <module>../data/EntityWorkflowJavaLibraryClojureScriptM</module>
+
+        <module>../SMTPConfigurationJavaLibraryClojureScriptM</module>
+        <module>../SMTPBaseJavaLibraryClojureScriptM</module>
+
+        <module>../VisualTransformJavaLibraryClojureScriptM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryClojureScriptM</module>
+        <module>../GatewayJavaLibraryClojureScriptM</module>
+        
+        <module>../WorkflowBaseJavaLibraryClojureScriptM</module>
+        <module>../WorkflowJavaLibraryClojureScriptM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryClojureScriptM</module>
+        <module>../BlisketPreVOJavaLibraryClojureScriptM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryClojureScriptM</module>
+
+        <module>../UserCommerceJavaLibraryClojureScriptM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryClojureScriptM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryClojureScriptM</module>
+        <module>../BlisketBaseJavaLibraryClojureScriptM</module>
+
+        <module>../logging/LoggingGAEAllClojureScriptM</module>
+        <module>../BlisketJavaLibraryClojureScriptM</module>
+        
+    </modules>
+
+</project>
+

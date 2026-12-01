@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMClojureScript</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMClojureScript</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibraryClojureScriptM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibraryClojureScriptM</module>
+        <!--
+        <module>../../../../working_thirdpartyclojurescript/security/BouncyCastleDESJavaLibraryClojureScriptM</module>
+        <module>../../../../working_thirdpartyclojurescript/communication/XmlRpc/XmlRpcJavaLibraryClojureScriptM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibraryClojureScriptM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibraryClojureScriptM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryClojureScriptM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryClojureScriptM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryClojureScriptM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryClojureScriptM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryClojureScriptM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryClojureScriptM</module>
+
+        <module>../../DebugJavaLibraryClojureScriptM</module>             
+        <module>../../ResourceLibraryClojureScriptM</module>
+        <module>../../ResourceJ2MEJavaLibraryClojureScriptM</module>
+        <!--<module>../../AndroidResourceLibraryClojureScriptM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryClojureScriptM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibraryClojureScriptM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibraryClojureScriptM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibraryClojureScriptM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibraryClojureScriptM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibraryClojureScriptM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibraryClojureScriptM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibraryClojureScriptM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibraryClojureScriptM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibraryClojureScriptM</module>
+
+        <module>../../media/graphics/animation/AnimationLibraryClojureScriptM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibraryClojureScriptM</module>
+
+        <module>../../games/GameInputLibraryClojureScriptM</module>
+
+        <module>../../games/GameScoresBaseJavaLibraryClojureScriptM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryClojureScriptM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibraryClojureScriptM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibraryClojureScriptM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibraryClojureScriptM</module>   
+        <module>../../games/GameConfigurationJavaLibraryClojureScriptM</module>
+
+        <module>../../games/GameIntermissionLibraryClojureScriptM</module>
+
+        <module>../../GroupLibraryClojureScriptM</module>
+
+        <module>../../input/NoSensorJavaLibraryClojureScriptM</module>
+
+        <module>../../input/AllBinarySensorJavaLibraryClojureScriptM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibraryClojureScriptM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibraryClojureScriptM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibraryClojureScriptM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibraryClojureScriptM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibraryClojureScriptM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibraryClojureScriptM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibraryClojureScriptM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibraryClojureScriptM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibraryClojureScriptM</module>
+        <module>../../input/MotionGestureJavaLibraryClojureScriptM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibraryClojureScriptM</module>
+
+        <module>../../games/GameInputPersistanceLibraryClojureScriptM</module>
+        <module>../../games/GameInputNoPersistanceLibraryClojureScriptM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibraryClojureScriptM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibraryClojureScriptM</module>
+        <module>../../input/NoGyroSensorJavaLibraryClojureScriptM</module>
+        <module>../../input/JSEGyroSensorJavaLibraryClojureScriptM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryClojureScriptM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibraryClojureScriptM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibraryClojureScriptM</module>
+        <module>../../media/sound/NoPlayerJavaLibraryClojureScriptM</module>
+        <module>../../media/sound/SoundJ2MELibraryClojureScriptM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibraryClojureScriptM</module>
+        <module>../../media/motion/NoVibrateJavaLibraryClojureScriptM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibraryClojureScriptM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibraryClojureScriptM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibraryClojureScriptM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibraryClojureScriptM</module>
+        
+        <module>../../media/graphics/FormJavaLibraryClojureScriptM</module>
+        <module>../../media/graphics/FormBaseJavaLibraryClojureScriptM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibraryClojureScriptM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibraryClojureScriptM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibraryClojureScriptM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibraryClojureScriptM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibraryClojureScriptM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibraryClojureScriptM</module>
+        <module>../../games/GameResourceJavaLibraryClojureScriptM</module>
+        <module>../../games/GameSoundsJavaLibraryClojureScriptM</module>
+
+        <module>../../input/TouchInputLibraryClojureScriptP</module>
+
+        <module>../../media/MediaDataClojureScriptM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibraryClojureScriptM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibraryClojureScriptM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibraryClojureScriptM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibraryClojureScriptM</module>
+
+        <module>../../FullScreenNoneJavaLibraryClojureScriptM</module>
+        <!--
+        <module>../../FullScreenJavaLibraryClojureScriptM</module>
+        -->
+
+        <module>../../../physics/VelocityLibraryClojureScriptM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibraryClojureScriptM</module>
+
+        <module>../../lib/TrigJ2MELibraryClojureScriptM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibraryClojureScriptM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibraryClojureScriptM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibraryClojureScriptM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibraryClojureScriptM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibraryClojureScriptM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibraryClojureScriptM</module>
+
+        <module>../GameNotificationJavaLibraryClojureScriptM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibraryClojureScriptM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryClojureScriptM</module>
+        <module>../SWTJavaLibraryClojureScriptM</module>
+        <module>../GameJ2MELibraryClojureScriptM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOClojureScriptM</module>
+        -->
+    
+    </modules>
+
+</project>
+

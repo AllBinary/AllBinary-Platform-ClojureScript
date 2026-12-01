@@ -1,0 +1,142 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMClojureScript</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMClojureScript</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibraryClojureScriptM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibraryClojureScriptM</module>
+
+        <module>../../../physics/MovementJavaLibraryClojureScriptM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibraryClojureScriptM</module>
+        <module>../../games/PickupGameJavaLibraryClojureScriptM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryClojureScriptM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibraryClojureScriptM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryClojureScriptM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibraryClojureScriptM</module>
+        <!--<module>../../games/licensing/PartnerHTMLJavaLibraryClojureScriptM</module>-->
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibraryClojureScriptM</module>-->
+        <module>../../games/licensing/NoGameLicensingJavaLibraryClojureScriptM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryClojureScriptM</module>
+        <!--<module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryClojureScriptM</module>-->
+        <module>../../games/licensing/GameLicensingBaseJavaLibraryClojureScriptM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibraryClojureScriptM</module>
+        <module>../../games/GameScoresBaseHTMLLibraryClojureScriptM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryClojureScriptM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibraryClojureScriptM</module>
+        <!--<module>../../games/GameScoresRemoteAndLocalJavaLibraryClojureScriptM</module>-->
+
+        <module>../../../store/ThirdPartyStoreJavaLibraryClojureScriptM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibraryClojureScriptM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibraryClojureScriptM</module>
+        <module>../../games/CollisionLibraryClojureScriptM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryClojureScriptM</module>
+
+        <module>../../games/PickupLayerJavaLibraryClojureScriptM</module>
+
+        <module>../../games/DamageGameJavaLibraryClojureScriptM</module>
+        <module>../../games/DropJavaLibraryClojureScriptM</module>
+        <module>../../games/WeaponLayerJavaLibraryClojureScriptM</module>
+
+        <module>../../games/CombatGameJavaLibraryClojureScriptM</module>
+        <module>../../games/LifeJavaLibraryClojureScriptM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibraryClojureScriptM</module>
+        <module>../../games/LifeOrDeathDataJavaLibraryClojureScriptM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibraryClojureScriptM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibraryClojureScriptM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibraryClojureScriptM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibraryClojureScriptM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibraryClojureScriptM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryClojureScriptM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackClojureScriptP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../workclojurescript/j2me/games/strategy/rts/RTSGameJavaLibraryClojureScriptP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibraryClojureScriptP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibraryClojureScriptM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibraryClojureScriptM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryClojureScriptM</module>
+
+        <module>../../input/TrackingEventJavaLibraryClojureScriptM</module>
+        <module>../../../game/behavior/BehaviorLibraryClojureScriptP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibraryClojureScriptP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryClojureScriptM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryClojureScriptM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibraryClojureScriptM</module>-->
+        <!--<module>../../android/VirtualKeyboardJavaLibraryClojureScriptM</module>-->
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+
