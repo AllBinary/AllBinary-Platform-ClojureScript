@@ -87,6 +87,193 @@
             <!-- AllBinary Platform Version End -->
         </dependency>
 
+        <!-- ClojureScript (as GNU Awk): BasicArrayListD of J2MEUtilJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEUtilJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): Form of microemu-midp-for-polyglotClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-midp-for-polyglotClojureScript</artifactId>
+            <version>2.0.4</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): AndroidUtil of J2MEForJ2MEJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEForJ2MEJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): ThreadPool of ThreadJ2MELibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ThreadJ2MELibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): Features of GameConfigurationJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): GameStatisticsFactory of ApplicationStatisticsJ2MELibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ApplicationStatisticsJ2MELibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): HardwareFactory of NoHardwareJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoHardwareJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): MultiPlayerGameFeatureFactory of TempJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): OperatingSystemFactory of NoSystemJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSystemJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): TouchJ2ME of TouchJ2MENoneJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchJ2MENoneJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): KeyValuePersistance of GameConfigurationJ2MEJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJ2MEJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): BouncyCastleProvider of YourSecurityJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>YourSecurityJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): GDResources of GameResourceNoneJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary.game</groupId>
+            <artifactId>GameResourceNoneJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): OpenGLImageSpecificFactory of OpenGLESBaseJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLESBaseJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): PCKeyFactory of GameInputPCJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameInputPCJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): PersistentInputMapping of GameInputNoPersistanceLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameInputNoPersistanceLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): NullGL10 of OpenGLNoneJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): OpenGLFeatureUtil of OpenGLNoneOtherJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneOtherJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): ABCustomGaugeItem of NullCustomUIPreJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NullCustomUIPreJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): ImageCache of ImageCacheJ2MEJavaLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ImageCacheJ2MEJavaLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- ClojureScript (as GNU Awk): ResourceUtil of PCResourceLibraryClojureScript is used by a dependency (an optional dependency of a dependency is not transitive, and the ClojureScript check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>PCResourceLibraryClojureScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->
