@@ -49,19 +49,19 @@
 
     
 (defn jm_onDownGameKeyEvent_1 [this p_gameKeyEvent]
-  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (locking this (let [ l_gameKeyEvent p_gameKeyEvent]
         nil)))
 (JR/signature 'NoMenuInputProcessor :jm_onDownGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onDownGameKeyEvent_1)
 
     
 (defn jm_onUpGameKeyEvent_1 [this p_gameKeyEvent]
-  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (locking this (let [ l_gameKeyEvent p_gameKeyEvent]
         nil)))
 (JR/signature 'NoMenuInputProcessor :jm_onUpGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onUpGameKeyEvent_1)
 
     
 (defn jm_onMotionGestureEvent_1 [this p_motionGestureEvent]
-  (let [ l_motionGestureEvent (volatile! p_motionGestureEvent)]
+  (let [ l_motionGestureEvent p_motionGestureEvent]
         nil))
 (JR/signature 'NoMenuInputProcessor :jm_onMotionGestureEvent_1 "Lorg/allbinary/input/motion/gesture/observer/MotionGestureEvent;" 'jm_onMotionGestureEvent_1)
 

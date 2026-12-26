@@ -40,9 +40,9 @@
 
     
 (defn jinit_1 [this p_gameCanvas]
-  (let [ l_gameCanvas (volatile! p_gameCanvas)]
+  (let [ l_gameCanvas p_gameCanvas]
         (PlayerGameInput/jinit_3 this (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32w (unchecked-negate (JR/c2i 1)))) (jinitfields this)
-        (JR/fset this :gameCanvas @l_gameCanvas))
+        (JR/fset this :gameCanvas l_gameCanvas))
   this)
 
 (defn jnew_1 [p_gameCanvas ]

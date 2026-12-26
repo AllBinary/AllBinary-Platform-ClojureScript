@@ -57,15 +57,15 @@
 
     
 (defn jm_backupTable_1 [this p_abSqlTable]
-  (locking this (let [ l_abSqlTable (volatile! p_abSqlTable) l_tableName (volatile! nil)]
-        (vreset! l_tableName (JR/invoke @l_abSqlTable :jm_getTableName_0))
+  (locking this (let [ l_abSqlTable p_abSqlTable l_tableName (volatile! nil)]
+        (vreset! l_tableName (JR/invoke l_abSqlTable :jm_getTableName_0))
         (str (JR/s (str (JR/s (JR/fget this :TABLE_LABEL)) (JR/s @l_tableName))) (JR/s " Backup Failed")))))
 (JR/signature 'AbSqlTableUtil :jm_backupTable_1 "Lorg/allbinary/logic/communication/sql/AbSqlTable;" 'jm_backupTable_1)
 
     
 (defn jm_restoreTable_2 [this p_abSqlTable p_portion]
-  (locking this (let [ l_abSqlTable (volatile! p_abSqlTable) l_portion (volatile! p_portion) l_tableName (volatile! nil) l_stringBuffer (volatile! nil)]
-        (vreset! l_tableName (JR/invoke @l_abSqlTable :jm_getTableName_0))
+  (locking this (let [ l_abSqlTable p_abSqlTable l_portion p_portion l_tableName (volatile! nil) l_stringBuffer (volatile! nil)]
+        (vreset! l_tableName (JR/invoke l_abSqlTable :jm_getTableName_0))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :TABLE_LABEL))
         (JR/invoke @l_stringBuffer :jm_append_1 @l_tableName)

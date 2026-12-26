@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_clientInformationFactory]
-  (let [ l_clientInformationFactory (volatile! p_clientInformationFactory)]
-        (GameMidlet/jinit_1 this @l_clientInformationFactory) (jinitfields this))
+  (let [ l_clientInformationFactory p_clientInformationFactory]
+        (GameMidlet/jinit_1 this l_clientInformationFactory) (jinitfields this))
   this)
 
 (defn jnew_1 [p_clientInformationFactory ]
@@ -61,7 +61,7 @@
 
     
 (defn jm_createGameCanvasRunnable_1 [this p_allBinaryGameLayerManager]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager)]
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'DemoGameMidlet :jm_createGameCanvasRunnable_1 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;" 'jm_createGameCanvasRunnable_1)
 

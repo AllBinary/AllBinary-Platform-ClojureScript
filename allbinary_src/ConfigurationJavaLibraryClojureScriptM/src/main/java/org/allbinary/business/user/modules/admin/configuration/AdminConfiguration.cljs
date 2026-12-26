@@ -47,10 +47,10 @@
 
     
 (defn jinit_1_oLjavax_servlet_http_HttpServletRequest_ [this p_request]
-  (let [ l_request (volatile! p_request)]
+  (let [ l_request p_request]
     nil (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_getFormData_1 (JR/invoke (RequestParams/jnew_1 @l_request) :jm_toHashMap_0)))
+        (AdminConfiguration/jm_getFormData_1 this (JR/invoke (RequestParams/jnew_1 l_request) :jm_toHashMap_0)))
   this)
 
 (declare jinit_1_oLjavax_servlet_http_HttpServletRequest_ jinit_1_oLjava_util_HashMap_)
@@ -62,17 +62,17 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_storeHashMap]
-  (let [ l_storeHashMap (volatile! p_storeHashMap)]
+  (let [ l_storeHashMap p_storeHashMap]
     nil (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_getFormData_1 @l_storeHashMap))
+        (AdminConfiguration/jm_getFormData_1 this l_storeHashMap))
   this)
 
     
 (defn jm_getFormData_1 [this p_storeHashMap]
-  (let [ l_storeHashMap (volatile! p_storeHashMap)]
+  (let [ l_storeHashMap p_storeHashMap]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "getFormData")
-        (JR/invoke this :jm_setContextConfigurationInterface_1 (ContextConfiguration/jnew_1 @l_storeHashMap))))
+        (JR/invoke this :jm_setContextConfigurationInterface_1 (ContextConfiguration/jnew_1 l_storeHashMap))))
 (JR/signature 'AdminConfiguration :jm_getFormData_1 "Ljava/util/HashMap;" 'jm_getFormData_1)
 
     
@@ -89,8 +89,8 @@
 
     
 (defn jm_setContextConfigurationInterface_1 [this p_contextConfigurationInterface]
-  (let [ l_contextConfigurationInterface (volatile! p_contextConfigurationInterface)]
-        (JR/fset this :contextConfigurationInterface @l_contextConfigurationInterface)))
+  (let [ l_contextConfigurationInterface p_contextConfigurationInterface]
+        (JR/fset this :contextConfigurationInterface l_contextConfigurationInterface)))
 (JR/signature 'AdminConfiguration :jm_setContextConfigurationInterface_1 "Lorg/allbinary/business/context/configuration/ContextConfigurationInterface;" 'jm_setContextConfigurationInterface_1)
 
 

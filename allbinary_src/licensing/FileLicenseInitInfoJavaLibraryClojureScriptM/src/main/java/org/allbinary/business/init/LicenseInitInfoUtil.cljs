@@ -59,27 +59,27 @@
 
     
 (defn jm_setFilePath_1 [this p_filePath]
-  (locking this (let [ l_filePath (volatile! p_filePath)]
-        (JR/fset this :filePath @l_filePath))))
+  (locking this (let [ l_filePath p_filePath]
+        (JR/fset this :filePath l_filePath))))
 (JR/signature 'LicenseInitInfoUtil :jm_setFilePath_1 "Ljava/lang/String;" 'jm_setFilePath_1)
 
     
 (defn jm_write_1 [this p_initData]
-  (locking this (let [ l_initData (volatile! p_initData) l_tsUtil (volatile! nil) l_dataOutputStream (volatile! nil) l_licenseIdCrypted (volatile! nil) l_numberOfLicenseServers (volatile! nil) l_licenseServerCrypted (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (locking this (let [ l_initData p_initData l_tsUtil (volatile! nil) l_dataOutputStream (volatile! nil) l_licenseIdCrypted (volatile! nil) l_numberOfLicenseServers (volatile! nil) l_licenseServerCrypted (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (if (JR/eq (JR/fget this :filePath) (JR/fget (JR/fget this :stringUtil) :EMPTY_STRING))
             (do
             (JR/fset this :filePath (str (JR/s (JR/scall 'URLGLOBALS :jm_getMainPath_0)) (JR/s (JR/fget (JR/scall 'PATH_GLOBALS :jm_getInstance_0) :INIT_PATH))))))
         (try (do
             (vreset! l_tsUtil (JR/scall 'TsUtil :jm_getInstance_0))
             (vreset! l_dataOutputStream (JR/invoke (JR/scall 'DataOutputStreamFactory :jm_getInstance_0) :jm_getInstance_2 (JR/fget this :filePath) (JR/fget this :INITFILENAME)))
-            (vreset! l_licenseIdCrypted (JR/invoke @l_tsUtil :jm_getByteArray_1 (JR/invoke (WeakCrypt/jnew_1 1) :jm_encrypt_1 (JR/invoke @l_initData :jm_getLicenseId_0))))
+            (vreset! l_licenseIdCrypted (JR/invoke @l_tsUtil :jm_getByteArray_1 (JR/invoke (WeakCrypt/jnew_1 1) :jm_encrypt_1 (JR/invoke l_initData :jm_getLicenseId_0))))
             (JR/invoke @l_dataOutputStream :jm_writeUTF_1 (JR/scall 'DatabaseEncoder :jm_encode_1 @l_licenseIdCrypted))
-            (vreset! l_numberOfLicenseServers (JR/invoke @l_initData :jm_getNumberOfServers_0))
+            (vreset! l_numberOfLicenseServers (JR/invoke l_initData :jm_getNumberOfServers_0))
             (JR/invoke @l_dataOutputStream :jm_writeInt_1 @l_numberOfLicenseServers)
             (vreset! l_licenseServerCrypted nil)
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_numberOfLicenseServers) (do (JR/vinc l_index 1 :int false))
-                (vreset! l_licenseServerCrypted (JR/invoke @l_tsUtil :jm_getByteArray_1 (JR/invoke (WeakCrypt/jnew_1 3) :jm_encrypt_1 (JR/invoke @l_initData :jm_getServer_1 @l_index))))
+                (vreset! l_licenseServerCrypted (JR/invoke @l_tsUtil :jm_getByteArray_1 (JR/invoke (WeakCrypt/jnew_1 3) :jm_encrypt_1 (JR/invoke l_initData :jm_getServer_1 @l_index))))
                 (JR/invoke @l_dataOutputStream :jm_writeUTF_1 (JR/scall 'DatabaseEncoder :jm_encode_1 @l_licenseServerCrypted)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -95,7 +95,7 @@
 
     
 (defn jm_readAgain_1 [this p_initializeCounter]
-  (locking this (let [ l_initializeCounter (volatile! p_initializeCounter) l_METHOD_NAME (volatile! nil) l_fileStreamFactory (volatile! nil) l_iFile (volatile! nil) l_iData (volatile! nil) l_initInfo (volatile! nil) l_decodedByteArray (volatile! nil) l_licenseIdDecoded (volatile! nil) l_numberOfLicenseServers (volatile! nil) l_NEXT_FILE (volatile! nil) l_licenseServerDecoded (volatile! nil) l_index (volatile! nil) l_e2 (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_initializeCounter p_initializeCounter l_METHOD_NAME (volatile! nil) l_fileStreamFactory (volatile! nil) l_iFile (volatile! nil) l_iData (volatile! nil) l_initInfo (volatile! nil) l_decodedByteArray (volatile! nil) l_licenseIdDecoded (volatile! nil) l_numberOfLicenseServers (volatile! nil) l_NEXT_FILE (volatile! nil) l_licenseServerDecoded (volatile! nil) l_index (volatile! nil) l_e2 (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_METHOD_NAME "readAgain")
         (if (JR/eq (JR/fget this :filePath) (JR/fget (JR/fget this :stringUtil) :EMPTY_STRING))
             (do

@@ -47,19 +47,19 @@
 
     
 (defn jm_setListener_1 [this p_resizableListenerInterface]
-  (let [ l_resizableListenerInterface (volatile! p_resizableListenerInterface)]
+  (let [ l_resizableListenerInterface p_resizableListenerInterface]
         nil))
 (JR/signature 'ResizableListenerHandler :jm_setListener_1 "Lorg/allbinary/graphics/ResizableListenerInterface;" 'jm_setListener_1)
 
     
 (defn jm_fire_1 [this p_isFullScreen]
-  (let [ l_isFullScreen (volatile! p_isFullScreen)]
+  (let [ l_isFullScreen p_isFullScreen]
         nil))
 (JR/signature 'ResizableListenerHandler :jm_fire_1 "Z" 'jm_fire_1)
 
     
 (defn jm_fireEvent_1 [this p_value]
-  (locking this (let [ l_value (volatile! p_value)]
+  (locking this (let [ l_value p_value]
         nil)))
 (JR/signature 'ResizableListenerHandler :jm_fireEvent_1 "Z" 'jm_fireEvent_1)
 

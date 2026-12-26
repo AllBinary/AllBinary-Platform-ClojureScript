@@ -32,7 +32,7 @@
 
     
 (defn jinit_2 [this p_initFileName p_read]
-  (let [ l_initFileName (volatile! p_initFileName) l_read (volatile! p_read)]
+  (let [ l_initFileName p_initFileName l_read p_read]
         (DbConnectionInfo/jinit_0 this) (jinitfields this))
   this)
 
@@ -58,7 +58,7 @@
 
     
 (defn jm_setHasRead_1 [this p_value]
-  (locking this (let [ l_value (volatile! p_value)]
+  (locking this (let [ l_value p_value]
         nil)))
 (JR/signature 'DbInitInfo :jm_setHasRead_1 "Z" 'jm_setHasRead_1)
 

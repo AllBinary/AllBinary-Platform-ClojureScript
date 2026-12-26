@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_fileInputStream]
-  (let [ l_fileInputStream (volatile! p_fileInputStream)]
+  (let [ l_fileInputStream p_fileInputStream]
     (JR/jsuper-init this 'java.io.InputStream []) (jinitfields this)
-        (JR/fset this :fileInputStream @l_fileInputStream))
+        (JR/fset this :fileInputStream l_fileInputStream))
   this)
 
 (defn jnew_1 [p_fileInputStream ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_mark_1 [this p_readlimit]
-  (let [ l_readlimit (volatile! p_readlimit)]
-        (JR/invoke (JR/fget this :fileInputStream) :jm_mark_1 @l_readlimit)))
+  (let [ l_readlimit p_readlimit]
+        (JR/invoke (JR/fget this :fileInputStream) :jm_mark_1 l_readlimit)))
 (JR/signature 'AbFileInputStream :jm_mark_1 "I" 'jm_mark_1)
 
     
@@ -78,20 +78,20 @@
 
     
 (defn jm_read_1 [this p_b]
-  (let [ l_b (volatile! p_b)]
-        (JR/invoke (JR/fget this :fileInputStream) :jm_read_1 @l_b)))
+  (let [ l_b p_b]
+        (JR/invoke (JR/fget this :fileInputStream) :jm_read_1 l_b)))
 (JR/signature 'AbFileInputStream :jm_read_1 "[B" 'jm_read_1)
 
     
 (defn jm_read_3 [this p_buffer p_offset p_count]
-  (let [ l_buffer (volatile! p_buffer) l_offset (volatile! p_offset) l_count (volatile! p_count)]
-        (JR/invoke (JR/fget this :fileInputStream) :jm_read_3 @l_buffer @l_offset @l_count)))
+  (let [ l_buffer p_buffer l_offset p_offset l_count p_count]
+        (JR/invoke (JR/fget this :fileInputStream) :jm_read_3 l_buffer l_offset l_count)))
 (JR/signature 'AbFileInputStream :jm_read_3 "[BII" 'jm_read_3)
 
     
 (defn jm_skip_1 [this p_n]
-  (let [ l_n (volatile! p_n)]
-        (JR/invoke (JR/fget this :fileInputStream) :jm_skip_1 @l_n)))
+  (let [ l_n p_n]
+        (JR/invoke (JR/fget this :fileInputStream) :jm_skip_1 l_n)))
 (JR/signature 'AbFileInputStream :jm_skip_1 "J" 'jm_skip_1)
 
 

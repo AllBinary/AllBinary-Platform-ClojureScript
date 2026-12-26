@@ -49,12 +49,12 @@
 
     
 (defn jinit_2 [this p_name p_childNameList]
-  (let [ l_name (volatile! p_name) l_childNameList (volatile! p_childNameList)]
+  (let [ l_name p_name l_childNameList p_childNameList]
     (Canvas/jinit_0 this) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
         (JR/invoke (JR/fget this :displayInfo) :jm_update_2 this (JR/fget (JR/fget this :canvasStrings) :CONSTRUCTOR))
-        (JR/fset this :name @l_name)
-        (JR/fset this :childNameList @l_childNameList)
+        (JR/fset this :name l_name)
+        (JR/fset this :childNameList l_childNameList)
         (JR/fset this :commandStack (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createStack_0)))
   this)
 
@@ -73,14 +73,14 @@
 
     
 (defn jm_setFullScreenMode_1 [this p_mode]
-  (let [ l_mode (volatile! p_mode)]
-        (JR/invoke-super 'Canvas this :jm_setFullScreenMode_1 @l_mode)
+  (let [ l_mode p_mode]
+        (JR/invoke-super 'Canvas this :jm_setFullScreenMode_1 l_mode)
         (JR/invoke (JR/fget this :displayInfo) :jm_update_2 this (JR/fget (JR/fget this :canvasStrings) :SET_FULL_SCREEN_MODE))))
 (JR/signature 'MyCanvas :jm_setFullScreenMode_1 "Z" 'jm_setFullScreenMode_1)
 
     
 (defn jm_sizeChanged_2 [this p_w p_h]
-  (let [ l_w (volatile! p_w) l_h (volatile! p_h)]
+  (let [ l_w p_w l_h p_h]
         (JR/invoke (JR/fget this :displayInfo) :jm_update_2 this (JR/fget (JR/fget this :canvasStrings) :SIZE_CHANGED))))
 (JR/signature 'MyCanvas :jm_sizeChanged_2 "II" 'jm_sizeChanged_2)
 
@@ -91,24 +91,24 @@
 
     
 (defn jm_isCommand_1 [this p_command]
-  (locking this (let [ l_command (volatile! p_command)]
-        (JR/invoke (JR/fget this :commandStack) :jm_contains_1 @l_command))))
+  (locking this (let [ l_command p_command]
+        (JR/invoke (JR/fget this :commandStack) :jm_contains_1 l_command))))
 (JR/signature 'MyCanvas :jm_isCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_isCommand_1)
 
     
 (defn jm_addCommand_1 [this p_command]
-  (locking this (let [ l_command (volatile! p_command)]
-        (if (not (JR/invoke (JR/fget this :commandStack) :jm_contains_1 @l_command))
+  (locking this (let [ l_command p_command]
+        (if (not (JR/invoke (JR/fget this :commandStack) :jm_contains_1 l_command))
             (do
-            (JR/invoke (JR/fget this :commandStack) :jm_push_1 @l_command)
-            (JR/invoke-super 'Canvas this :jm_addCommand_1 @l_command))))))
+            (JR/invoke (JR/fget this :commandStack) :jm_push_1 l_command)
+            (JR/invoke-super 'Canvas this :jm_addCommand_1 l_command))))))
 (JR/signature 'MyCanvas :jm_addCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_addCommand_1)
 
     
 (defn jm_removeCommand_1 [this p_command]
-  (locking this (let [ l_command (volatile! p_command)]
-        (JR/invoke (JR/fget this :commandStack) :jm_removeElement_1 @l_command)
-        (JR/invoke-super 'Canvas this :jm_removeCommand_1 @l_command))))
+  (locking this (let [ l_command p_command]
+        (JR/invoke (JR/fget this :commandStack) :jm_removeElement_1 l_command)
+        (JR/invoke-super 'Canvas this :jm_removeCommand_1 l_command))))
 (JR/signature 'MyCanvas :jm_removeCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_removeCommand_1)
 
     
@@ -121,9 +121,9 @@
 
     
 (defn jm_setCommandListener_1 [this p_l]
-  (let [ l_l (volatile! p_l)]
-        (JR/invoke-super 'Canvas this :jm_setCommandListener_1 @l_l)
-        (JR/fset this :commandListener @l_l)))
+  (let [ l_l p_l]
+        (JR/invoke-super 'Canvas this :jm_setCommandListener_1 l_l)
+        (JR/fset this :commandListener l_l)))
 (JR/signature 'MyCanvas :jm_setCommandListener_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_setCommandListener_1)
 
     
@@ -164,20 +164,20 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'MyCanvas :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_draw_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'MyCanvas :jm_draw_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_draw_1)
 
     
 (defn jm_hasChild_1 [this p_displayable]
-  (let [ l_displayable (volatile! p_displayable)]
-        (JR/invoke (JR/fget this :childNameList) :jm_contains_1 (JR/fget @l_displayable :name))))
+  (let [ l_displayable p_displayable]
+        (JR/invoke (JR/fget this :childNameList) :jm_contains_1 (JR/fget l_displayable :name))))
 (JR/signature 'MyCanvas :jm_hasChild_1 "Lorg/allbinary/graphics/displayable/MyCanvas;" 'jm_hasChild_1)
 
     
@@ -187,49 +187,49 @@
 
     
 (defn jm_setPaused_1 [this p_isPaused]
-  (let [ l_isPaused (volatile! p_isPaused)]
-        (JR/fset this :paused @l_isPaused)))
+  (let [ l_isPaused p_isPaused]
+        (JR/fset this :paused l_isPaused)))
 (JR/signature 'MyCanvas :jm_setPaused_1 "Z" 'jm_setPaused_1)
 
     
 (defn jm_keyPressedByDevice_2 [this p_keyCode p_deviceId]
-  (let [ l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
+  (let [ l_keyCode p_keyCode l_deviceId p_deviceId]
         nil))
 (JR/signature 'MyCanvas :jm_keyPressedByDevice_2 "II" 'jm_keyPressedByDevice_2)
 
     
 (defn jm_keyRepeatedByDevice_2 [this p_keyCode p_deviceId]
-  (let [ l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
+  (let [ l_keyCode p_keyCode l_deviceId p_deviceId]
         nil))
 (JR/signature 'MyCanvas :jm_keyRepeatedByDevice_2 "II" 'jm_keyRepeatedByDevice_2)
 
     
 (defn jm_keyReleasedByDevice_2 [this p_keyCode p_deviceId]
-  (let [ l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
+  (let [ l_keyCode p_keyCode l_deviceId p_deviceId]
         nil))
 (JR/signature 'MyCanvas :jm_keyReleasedByDevice_2 "II" 'jm_keyReleasedByDevice_2)
 
     
 (defn jm_pointerDragged_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/fget this :touchME) :jm_pointerDragged_2 @l_x @l_y)))
+  (let [ l_x p_x l_y p_y]
+        (JR/invoke (JR/fget this :touchME) :jm_pointerDragged_2 l_x l_y)))
 (JR/signature 'MyCanvas :jm_pointerDragged_2 "II" 'jm_pointerDragged_2)
 
     
 (defn jm_pointerPressed_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/fget this :touchME) :jm_pointerPressed_2 @l_x @l_y)))
+  (let [ l_x p_x l_y p_y]
+        (JR/invoke (JR/fget this :touchME) :jm_pointerPressed_2 l_x l_y)))
 (JR/signature 'MyCanvas :jm_pointerPressed_2 "II" 'jm_pointerPressed_2)
 
     
 (defn jm_pointerReleased_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/fget this :touchME) :jm_pointerReleased_2 @l_x @l_y)))
+  (let [ l_x p_x l_y p_y]
+        (JR/invoke (JR/fget this :touchME) :jm_pointerReleased_2 l_x l_y)))
 (JR/signature 'MyCanvas :jm_pointerReleased_2 "II" 'jm_pointerReleased_2)
 
     
 (defn jm_nextSong_3 [this p_nextSongSound p_leftVolume p_rightVolume]
-  (let [ l_nextSongSound (volatile! p_nextSongSound) l_leftVolume (volatile! p_leftVolume) l_rightVolume (volatile! p_rightVolume)]
+  (let [ l_nextSongSound p_nextSongSound l_leftVolume p_leftVolume l_rightVolume p_rightVolume]
         nil))
 (JR/signature 'MyCanvas :jm_nextSong_3 "Lorg/allbinary/media/audio/Sound;II" 'jm_nextSong_3)
 

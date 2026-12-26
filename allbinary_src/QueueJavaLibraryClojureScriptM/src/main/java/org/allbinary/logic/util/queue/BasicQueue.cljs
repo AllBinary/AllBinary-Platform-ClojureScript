@@ -43,15 +43,15 @@
 
     
 (defn jm_offer_1 [this p_anyType]
-  (locking this (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke (JR/fget this :queueVector) :jm_add_1 @l_anyType)
+  (locking this (let [ l_anyType p_anyType]
+        (JR/invoke (JR/fget this :queueVector) :jm_add_1 l_anyType)
         true)))
 (JR/signature 'BasicQueue :jm_offer_1 "Ljava/lang/Object;" 'jm_offer_1)
 
     
 (defn jm_remove_1 [this p_anyType]
-  (locking this (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke (JR/fget this :queueVector) :jm_remove_1 @l_anyType))))
+  (locking this (let [ l_anyType p_anyType]
+        (JR/invoke (JR/fget this :queueVector) :jm_remove_1 l_anyType))))
 (JR/signature 'BasicQueue :jm_remove_1 "Ljava/lang/Object;" 'jm_remove_1)
 
     

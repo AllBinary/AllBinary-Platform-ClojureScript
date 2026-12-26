@@ -37,10 +37,10 @@
 
     
 (defn jinit_2 [this p_geographicMapInterface p_viewPosition]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_viewPosition (volatile! p_viewPosition)]
-        (AllBinaryLayer/jinit_3 this (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (Rectangle/jnew_3 (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 0 (JR/invoke @l_viewPosition :jm_getY_0)) (JR/invoke (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0) :jm_getWidth_0) (JR/invoke (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0) :jm_getHeight_0)) @l_viewPosition) (jinitfields this)
-        (JR/fset this :allBinaryTiledLayer (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
-        (JR/fset this :geographicMapCellPositionFactory (JR/invoke @l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0))
+  (let [ l_geographicMapInterface p_geographicMapInterface l_viewPosition p_viewPosition]
+        (AllBinaryLayer/jinit_3 this (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (Rectangle/jnew_3 (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 0 (JR/invoke l_viewPosition :jm_getY_0)) (JR/invoke (JR/invoke l_geographicMapInterface :jm_getAllBinaryTiledLayer_0) :jm_getWidth_0) (JR/invoke (JR/invoke l_geographicMapInterface :jm_getAllBinaryTiledLayer_0) :jm_getHeight_0)) l_viewPosition) (jinitfields this)
+        (JR/fset this :allBinaryTiledLayer (JR/invoke l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
+        (JR/fset this :geographicMapCellPositionFactory (JR/invoke l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0))
         (JR/fset this :animationInterface (CircleFilledAnimation/jnew_3 (JR/invoke (JR/fget this :allBinaryTiledLayer) :jm_getCellWidth_0) (JR/invoke (JR/fget this :allBinaryTiledLayer) :jm_getCellHeight_0) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE)))
         (JR/fset this :list (BasicArrayListD/jnew_0))
         (JR/fset this :basicColorList (BasicArrayListD/jnew_0))
@@ -59,14 +59,14 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'MiniMapLayer :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onRemoveGeographicMapCellPositionEvent_1 [this p_geographicMapCellPositionEvent]
-  (locking this (let [ l_geographicMapCellPositionEvent (volatile! p_geographicMapCellPositionEvent) l_colorCompositeInterface (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_colorCompositeInterface (JR/invoke @l_geographicMapCellPositionEvent :jm_getSource_0))
+  (locking this (let [ l_geographicMapCellPositionEvent p_geographicMapCellPositionEvent l_colorCompositeInterface (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_colorCompositeInterface (JR/invoke l_geographicMapCellPositionEvent :jm_getSource_0))
         (vreset! l_index (JR/invoke (JR/fget this :list) :jm_indexOf_1 @l_colorCompositeInterface))
         (if (>= @l_index 0)
             (do
@@ -77,8 +77,8 @@
 
     
 (defn jm_onGeographicMapCellPositionEvent_1 [this p_geographicMapCellPositionEvent]
-  (locking this (let [ l_geographicMapCellPositionEvent (volatile! p_geographicMapCellPositionEvent) l_colorCompositeInterface (volatile! nil) l_layerIndex (volatile! nil) l_size (volatile! nil) l_nextColorCompositeInterface (volatile! nil) l_index (volatile! nil) l_geographicMapCellPosition (volatile! nil) l_point (volatile! nil) l_basicColor (volatile! nil)]
-        (vreset! l_colorCompositeInterface (JR/invoke @l_geographicMapCellPositionEvent :jm_getSource_0))
+  (locking this (let [ l_geographicMapCellPositionEvent p_geographicMapCellPositionEvent l_colorCompositeInterface (volatile! nil) l_layerIndex (volatile! nil) l_size (volatile! nil) l_nextColorCompositeInterface (volatile! nil) l_index (volatile! nil) l_geographicMapCellPosition (volatile! nil) l_point (volatile! nil) l_basicColor (volatile! nil)]
+        (vreset! l_colorCompositeInterface (JR/invoke l_geographicMapCellPositionEvent :jm_getSource_0))
         (vreset! l_layerIndex (JR/i32w (unchecked-negate (JR/c2i 1))))
         (vreset! l_size (JR/invoke (JR/fget this :list) :jm_size_0))
         (vreset! l_nextColorCompositeInterface nil)
@@ -89,7 +89,7 @@
                 (do
                 (vreset! l_layerIndex @l_index)
                 (JR/jbreak)))))
-        (vreset! l_geographicMapCellPosition (JR/invoke (JR/fget this :geographicMapCellPositionFactory) :jm_getInstance_1 (JR/invoke @l_geographicMapCellPositionEvent :jm_getGeographicMapCellPosition_0)))
+        (vreset! l_geographicMapCellPosition (JR/invoke (JR/fget this :geographicMapCellPositionFactory) :jm_getInstance_1 (JR/invoke l_geographicMapCellPositionEvent :jm_getGeographicMapCellPosition_0)))
         (vreset! l_point (JR/invoke @l_geographicMapCellPosition :jm_getPoint_0))
         (if (== @l_layerIndex (JR/i32w (unchecked-negate (JR/c2i 1))))
             (do
@@ -104,7 +104,7 @@
 
     
 (defn jm_paintDots_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_localPositionList (volatile! nil) l_localBasicColorList (volatile! nil) l_length (volatile! nil) l_point (volatile! nil) l_basicColor (volatile! nil) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_localPositionList (volatile! nil) l_localBasicColorList (volatile! nil) l_length (volatile! nil) l_point (volatile! nil) l_basicColor (volatile! nil) l_index (volatile! nil)]
         (vreset! l_localPositionList (JR/fget this :positionList))
         (vreset! l_localBasicColorList (JR/fget this :basicColorList))
         (vreset! l_length (JR/invoke @l_localPositionList :jm_size_0))
@@ -114,16 +114,16 @@
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
             (vreset! l_point (JR/invoke @l_localPositionList :jm_get_1 @l_index))
             (vreset! l_basicColor (JR/invoke @l_localBasicColorList :jm_get_1 @l_index))
-            (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke @l_basicColor :jm_intValue_0))
+            (JR/invoke l_graphics :jm_setColor_1 (JR/invoke @l_basicColor :jm_intValue_0))
             (JR/invoke (JR/fget this :animationInterface) :jm_setBasicColorP_1 @l_basicColor)
-            (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics (JR/add (JR/invoke @l_point :jm_getX_0) (JR/fget this :x)) (JR/add (JR/invoke @l_point :jm_getY_0) (JR/fget this :y)))))))
+            (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 l_graphics (JR/add (JR/invoke @l_point :jm_getX_0) (JR/fget this :x)) (JR/add (JR/invoke @l_point :jm_getY_0) (JR/fget this :y)))))))
 (JR/signature 'MiniMapLayer :jm_paintDots_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintDots_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :allBinaryTiledLayer) :jm_paint_1 @l_graphics)
-        (JR/invoke this :jm_paintDots_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :allBinaryTiledLayer) :jm_paint_1 l_graphics)
+        (JR/invoke this :jm_paintDots_1 l_graphics)))
 (JR/signature 'MiniMapLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

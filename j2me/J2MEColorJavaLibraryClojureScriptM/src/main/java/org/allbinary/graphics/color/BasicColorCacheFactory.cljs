@@ -52,18 +52,18 @@
 
     
 (defn jm_add_1 [this p_basicDefaultColor]
-  (let [ l_basicDefaultColor (volatile! p_basicDefaultColor)]
-        (JR/invoke (JR/fget this :hashtable) :jm_put_2 (long (JR/invoke @l_basicDefaultColor :jm_intValue_0)) @l_basicDefaultColor)))
+  (let [ l_basicDefaultColor p_basicDefaultColor]
+        (JR/invoke (JR/fget this :hashtable) :jm_put_2 (long (JR/invoke l_basicDefaultColor :jm_intValue_0)) l_basicDefaultColor)))
 (JR/signature 'BasicColorCacheFactory :jm_add_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_add_1)
 
     
 (defn jm_getAndOrCreate_1 [this p_integer]
-  (locking this (let [ l_integer (volatile! p_integer) l_basicColor (volatile! nil)]
-        (vreset! l_basicColor (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_integer))
+  (locking this (let [ l_integer p_integer l_basicColor (volatile! nil)]
+        (vreset! l_basicColor (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_integer))
         (if (nil? @l_basicColor)
             (do
-            (vreset! l_basicColor (JR/invoke (JR/scall 'BasicColorFactory :jm_getInstance_0) :jm_createInstance_1 (JR/invoke @l_integer :jm_intValue_0)))
-            (JR/invoke (JR/fget this :hashtable) :jm_put_2 @l_integer @l_basicColor)))
+            (vreset! l_basicColor (JR/invoke (JR/scall 'BasicColorFactory :jm_getInstance_0) :jm_createInstance_1 (JR/invoke l_integer :jm_intValue_0)))
+            (JR/invoke (JR/fget this :hashtable) :jm_put_2 l_integer @l_basicColor)))
         @l_basicColor)))
 (JR/signature 'BasicColorCacheFactory :jm_getAndOrCreate_1 "Ljava/lang/Integer;" 'jm_getAndOrCreate_1)
 

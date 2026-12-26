@@ -58,16 +58,16 @@
 
     
 (defn jm_offer_1 [this p_emailInterface]
-  (locking this (let [ l_emailInterface (volatile! p_emailInterface)]
-        (JR/invoke this :jm_offer_1 @l_emailInterface)
-        (JR/invoke this :jm_post_1 @l_emailInterface)
+  (locking this (let [ l_emailInterface p_emailInterface]
+        (JR/invoke this :jm_offer_1 l_emailInterface)
+        (BasicEmailQueue/jm_post_1 this l_emailInterface)
         true)))
 (JR/signature 'BasicEmailQueue :jm_offer_1 "Lorg/allbinary/logic/communication/smtp/EmailInterface;" 'jm_offer_1)
 
     
 (defn jm_remove_1 [this p_emailInterface]
-  (locking this (let [ l_emailInterface (volatile! p_emailInterface)]
-        (JR/invoke this :jm_remove_1 @l_emailInterface))))
+  (locking this (let [ l_emailInterface p_emailInterface]
+        (BasicEmailQueue/jm_remove_1 this l_emailInterface))))
 (JR/signature 'BasicEmailQueue :jm_remove_1 "Lorg/allbinary/logic/communication/smtp/EmailInterface;" 'jm_remove_1)
 
     
@@ -77,10 +77,10 @@
 
     
 (defn jm_post_1 [this p_emailInterface]
-  (locking this (let [ l_emailInterface (volatile! p_emailInterface)]
-        (if (JR/invoke this :jm_send_1 @l_emailInterface)
+  (locking this (let [ l_emailInterface p_emailInterface]
+        (if (BasicEmailQueue/jm_send_1 this l_emailInterface)
             (do
-            (JR/invoke this :jm_remove_1 @l_emailInterface)
+            (BasicEmailQueue/jm_remove_1 this l_emailInterface)
             (JR/invoke this :jm_processAllUnsent_0))))))
 (JR/signature 'BasicEmailQueue :jm_post_1 "Lorg/allbinary/logic/communication/smtp/EmailInterface;" 'jm_post_1)
 
@@ -91,28 +91,28 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_emailInterface (JR/invoke (JR/fget this :queueVector) :jm_get_1 @l_index))
-            (if (JR/invoke this :jm_send_1 @l_emailInterface)
+            (if (BasicEmailQueue/jm_send_1 this @l_emailInterface)
                 (do
-                (JR/invoke this :jm_remove_1 @l_emailInterface)
+                (BasicEmailQueue/jm_remove_1 this @l_emailInterface)
                 (JR/invoke this :jm_processAllUnsent_0))))))))
 
     
 (defn jm_send_1 [this p_emailInterface]
-  (locking this (let [ l_emailInterface (volatile! p_emailInterface) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_emailInterface p_emailInterface l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Sending: ") (JR/s (JR/invoke @l_emailInterface :jm_log_0))) this "send")))
-            (javax.mail.Transport/send (JR/invoke @l_emailInterface :jm_getMimeMessage_0))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Sending: ") (JR/s (JR/invoke l_emailInterface :jm_log_0))) this "send")))
+            (javax.mail.Transport/send (JR/invoke l_emailInterface :jm_getMimeMessage_0))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Email Send Debug: ") (JR/s (JR/invoke @l_emailInterface :jm_getDebugInfo_0))) this "send")))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Email Send Debug: ") (JR/s (JR/invoke l_emailInterface :jm_getDebugInfo_0))) this "send")))
             (JR/jreturn true))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s "Failed Email Send Debug: ") (JR/s (JR/invoke @l_emailInterface :jm_getDebugInfo_0))) this "send" @l_e)))
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s "Failed Email Send Debug: ") (JR/s (JR/invoke l_emailInterface :jm_getDebugInfo_0))) this "send" @l_e)))
             (JR/jreturn false)) :else (throw jt)))))))))
 (JR/signature 'BasicEmailQueue :jm_send_1 "Lorg/allbinary/logic/communication/smtp/EmailInterface;" 'jm_send_1)
 

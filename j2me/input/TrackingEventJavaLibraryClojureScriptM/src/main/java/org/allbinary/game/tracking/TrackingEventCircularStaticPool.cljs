@@ -54,9 +54,9 @@
 
     
 (defn jm_getNextInstance_1 [this p_layerInterface]
-  (locking this (let [ l_layerInterface (volatile! p_layerInterface) l_trackingEvent (volatile! nil)]
+  (locking this (let [ l_layerInterface p_layerInterface l_trackingEvent (volatile! nil)]
         (vreset! l_trackingEvent (JR/invoke (JR/fget this :EVENT_POOL) :jm_getNextInstance_0))
-        (JR/invoke @l_trackingEvent :jm_setLayerInterfaceForCircularStaticPool_1 @l_layerInterface)
+        (JR/invoke @l_trackingEvent :jm_setLayerInterfaceForCircularStaticPool_1 l_layerInterface)
         @l_trackingEvent)))
 (JR/signature 'TrackingEventCircularStaticPool :jm_getNextInstance_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_getNextInstance_1)
 

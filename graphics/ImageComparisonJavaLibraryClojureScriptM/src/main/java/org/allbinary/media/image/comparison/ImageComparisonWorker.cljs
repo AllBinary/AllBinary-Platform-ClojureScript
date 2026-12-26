@@ -41,10 +41,10 @@
 
     
 (defn jinit_1 [this p_imageComparatorConstraintsInterface]
-  (let [ l_imageComparatorConstraintsInterface (volatile! p_imageComparatorConstraintsInterface)]
+  (let [ l_imageComparatorConstraintsInterface p_imageComparatorConstraintsInterface]
     (BasicEventHandler/jinit_0 this) (jinitfields this)
-        (JR/fset this :imageComparatorConstraintsInterface @l_imageComparatorConstraintsInterface)
-        (JR/fset this :imageComparator (ImageComparator/jnew_1 @l_imageComparatorConstraintsInterface)))
+        (JR/fset this :imageComparatorConstraintsInterface l_imageComparatorConstraintsInterface)
+        (JR/fset this :imageComparator (ImageComparator/jnew_1 l_imageComparatorConstraintsInterface)))
   this)
 
 (defn jnew_1 [p_imageComparatorConstraintsInterface ]
@@ -57,14 +57,14 @@
 
     
 (defn jm_setRunning_1 [this p_running]
-  (locking this (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running))))
+  (locking this (let [ l_running p_running]
+        (JR/fset this :running l_running))))
 (JR/signature 'ImageComparisonWorker :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_onCaptureEvent_1 [this p_capturedImageWorkerResultsEvent]
-  (locking this (let [ l_capturedImageWorkerResultsEvent (volatile! p_capturedImageWorkerResultsEvent)]
-        (JR/invoke (JR/fget this :bufferedImageVector) :jm_add_1 @l_capturedImageWorkerResultsEvent)
+  (locking this (let [ l_capturedImageWorkerResultsEvent p_capturedImageWorkerResultsEvent]
+        (JR/invoke (JR/fget this :bufferedImageVector) :jm_add_1 l_capturedImageWorkerResultsEvent)
         (if (> (JR/invoke (JR/fget this :bufferedImageVector) :jm_size_0) 1)
             (do
             (JR/invoke this :jm_run_0))))))
@@ -72,8 +72,8 @@
 
     
 (defn jm_onEvent_1 [this p_allBinaryEventObject]
-  (locking this (let [ l_allBinaryEventObject (volatile! p_allBinaryEventObject)]
-        (JR/invoke this :jm_onCaptureEvent_1 @l_allBinaryEventObject))))
+  (locking this (let [ l_allBinaryEventObject p_allBinaryEventObject]
+        (JR/invoke this :jm_onCaptureEvent_1 l_allBinaryEventObject))))
 (JR/signature 'ImageComparisonWorker :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     

@@ -47,20 +47,20 @@
 
     
 (defn jm_get_1 [this p_abeClientInformation]
-  (locking this (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_xmlRpcAbeLicenseClient (volatile! nil) l_abeLicenseInterface (volatile! nil) l_licenseId (volatile! nil) l_servers (volatile! nil) l_isNewLicenseId (volatile! nil) l_isBetterServerList (volatile! nil) l_stringValidationUtil (volatile! nil) l_initInfo (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_abeClientInformation p_abeClientInformation l_xmlRpcAbeLicenseClient (volatile! nil) l_abeLicenseInterface (volatile! nil) l_licenseId (volatile! nil) l_servers (volatile! nil) l_isNewLicenseId (volatile! nil) l_isBetterServerList (volatile! nil) l_stringValidationUtil (volatile! nil) l_initInfo (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :GET))
-            (vreset! l_xmlRpcAbeLicenseClient (XmlRpcAbeLicenseRetrievalClient/jnew_1 @l_abeClientInformation))
+            (vreset! l_xmlRpcAbeLicenseClient (XmlRpcAbeLicenseRetrievalClient/jnew_1 l_abeClientInformation))
             (vreset! l_abeLicenseInterface (JR/invoke @l_xmlRpcAbeLicenseClient :jm_get_1 nil))
             (vreset! l_licenseId (JR/invoke @l_abeLicenseInterface :jm_getLicenseId_0))
             (vreset! l_servers (JR/invoke @l_abeLicenseInterface :jm_getServers_0))
             (vreset! l_isNewLicenseId false)
             (vreset! l_isBetterServerList false)
             (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
-            (if (and (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke @l_abeClientInformation :jm_getLicenseId_0)) (not (JR/invoke @l_abeClientInformation :jm_isSameId_1 @l_licenseId)))
+            (if (and (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke l_abeClientInformation :jm_getLicenseId_0)) (not (JR/invoke l_abeClientInformation :jm_isSameId_1 @l_licenseId)))
                 (do
                 (vreset! l_isNewLicenseId true)))
-            (if (and (>= (JR/invoke @l_servers :jm_size_0) (JR/fget this :MINSERVERS)) (JR/invoke @l_abeClientInformation :jm_isLargerOrDifferentServerList_1 @l_servers))
+            (if (and (>= (JR/invoke @l_servers :jm_size_0) (JR/fget this :MINSERVERS)) (JR/invoke l_abeClientInformation :jm_isLargerOrDifferentServerList_1 @l_servers))
                 (do
                 (vreset! l_isBetterServerList true)))
             (if (or @l_isBetterServerList @l_isNewLicenseId)
@@ -69,7 +69,7 @@
                 (JR/invoke @l_initInfo :jm_setLicenseId_1 @l_licenseId)
                 (JR/invoke @l_initInfo :jm_setServerList_1 @l_servers)
                 (JR/invoke (JR/scall 'LicenseInitInfoUtil :jm_getInstance_0) :jm_write_1 @l_initInfo)
-                (JR/invoke @l_abeClientInformation :jm_init_0)))
+                (JR/invoke l_abeClientInformation :jm_init_0)))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :END) this (JR/fget (JR/fget this :commonStrings) :GET))
             (JR/jreturn @l_abeLicenseInterface))
             (catch :default jt (let [je (JR/caught jt)] (cond

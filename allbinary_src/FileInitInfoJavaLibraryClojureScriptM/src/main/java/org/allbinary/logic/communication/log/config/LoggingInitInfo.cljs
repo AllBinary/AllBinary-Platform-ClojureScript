@@ -94,8 +94,8 @@
 
     
 (defn jm_setHasRead_1 [p_value]
-  (locking (JR/the-ns 'LoggingInitInfo) (let [this nil l_value (volatile! p_value)]
-        (LoggingInitInfo/jstatic_set_hasRead @l_value))))
+  (locking (JR/the-ns 'LoggingInitInfo) (let [this nil l_value p_value]
+        (LoggingInitInfo/jstatic_set_hasRead l_value))))
 
     
 (defn jm_updateIfNeeded_0 []
@@ -119,8 +119,8 @@
 
     
 (defn jm_set_1 [p_logConfigInfoVector]
-  (locking (JR/the-ns 'LoggingInitInfo) (let [this nil l_logConfigInfoVector (volatile! p_logConfigInfoVector)]
-        (LoggingInitInfo/jstatic_set_logConfigInfoList @l_logConfigInfoVector))))
+  (locking (JR/the-ns 'LoggingInitInfo) (let [this nil l_logConfigInfoVector p_logConfigInfoVector]
+        (LoggingInitInfo/jstatic_set_logConfigInfoList l_logConfigInfoVector))))
 
     
 (defn jm_get_0 []

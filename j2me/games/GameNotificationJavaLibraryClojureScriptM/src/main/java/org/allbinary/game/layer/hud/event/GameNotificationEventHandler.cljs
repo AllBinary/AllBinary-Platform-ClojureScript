@@ -65,12 +65,12 @@
 
     
 (defn jm_process_2 [this p_eventObject p_eventListenerInterface]
-  (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface) l_gameNotificationListenerInterface (volatile! nil)](JR/method
+  (let [ l_eventObject p_eventObject l_eventListenerInterface p_eventListenerInterface l_gameNotificationListenerInterface (volatile! nil)](JR/method
         (if (not (JR/fget this :enabled))
             (do
             (JR/jreturn)))
-        (vreset! l_gameNotificationListenerInterface @l_eventListenerInterface)
-        (JR/invoke @l_gameNotificationListenerInterface :jm_onGameNotificationEvent_1 @l_eventObject))))
+        (vreset! l_gameNotificationListenerInterface l_eventListenerInterface)
+        (JR/invoke @l_gameNotificationListenerInterface :jm_onGameNotificationEvent_1 l_eventObject))))
 (JR/signature 'GameNotificationEventHandler :jm_process_2 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_process_2)
 
 

@@ -38,10 +38,10 @@
 
     
 (defn jinit_2 [this p_gameKeyEventList p_removalGameKeyEventList]
-  (let [ l_gameKeyEventList (volatile! p_gameKeyEventList) l_removalGameKeyEventList (volatile! p_removalGameKeyEventList)]
+  (let [ l_gameKeyEventList p_gameKeyEventList l_removalGameKeyEventList p_removalGameKeyEventList]
     nil (jinitfields this)
-        (JR/fset this :gameKeyEventList @l_gameKeyEventList)
-        (JR/fset this :removalGameKeyEventList @l_removalGameKeyEventList)
+        (JR/fset this :gameKeyEventList l_gameKeyEventList)
+        (JR/fset this :removalGameKeyEventList l_removalGameKeyEventList)
         (JR/fset this :isRemoveDuplicateKeyPresses (JR/invoke (JR/scall 'Features :jm_getInstance_0) :jm_isFeature_1 (JR/fget (JR/scall 'InputFeatureFactory :jm_getInstance_0) :REMOVE_DUPLICATE_KEY_PRESSES))))
   this)
 
@@ -50,27 +50,27 @@
 
     
 (defn jm_add_1 [this p_gameKeyEvent]
-  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)](JR/method
-        (if (and (JR/fget this :isRemoveDuplicateKeyPresses) (JR/invoke (JR/fget this :gameKeyEventList) :jm_contains_1 @l_gameKeyEvent))
+  (locking this (let [ l_gameKeyEvent p_gameKeyEvent](JR/method
+        (if (and (JR/fget this :isRemoveDuplicateKeyPresses) (JR/invoke (JR/fget this :gameKeyEventList) :jm_contains_1 l_gameKeyEvent))
             (do
             (JR/jreturn)))
-        (if (some? @l_gameKeyEvent)
+        (if (some? l_gameKeyEvent)
             (do
-            (JR/invoke (JR/fget this :gameKeyEventList) :jm_add_1 @l_gameKeyEvent))
+            (JR/invoke (JR/fget this :gameKeyEventList) :jm_add_1 l_gameKeyEvent))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Danger Passed Null GameKeyEvent" this (JR/fget (JR/fget this :commonStrings) :ADD))))))))
 (JR/signature 'GameInput :jm_add_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_add_1)
 
     
 (defn jm_addForRemoval_1 [this p_gameKeyEvent]
-  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
-        (JR/invoke (JR/fget this :removalGameKeyEventList) :jm_add_1 @l_gameKeyEvent))))
+  (locking this (let [ l_gameKeyEvent p_gameKeyEvent]
+        (JR/invoke (JR/fget this :removalGameKeyEventList) :jm_add_1 l_gameKeyEvent))))
 (JR/signature 'GameInput :jm_addForRemoval_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_addForRemoval_1)
 
     
 (defn jm_isForRemoval_1 [this p_gameKeyEvent]
-  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
-        (JR/invoke (JR/fget this :removalGameKeyEventList) :jm_contains_1 @l_gameKeyEvent))))
+  (locking this (let [ l_gameKeyEvent p_gameKeyEvent]
+        (JR/invoke (JR/fget this :removalGameKeyEventList) :jm_contains_1 l_gameKeyEvent))))
 (JR/signature 'GameInput :jm_isForRemoval_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_isForRemoval_1)
 
     

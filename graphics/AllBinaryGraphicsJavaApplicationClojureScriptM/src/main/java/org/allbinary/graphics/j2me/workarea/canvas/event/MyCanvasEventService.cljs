@@ -73,43 +73,43 @@
 
     
 (defn jm_addListener_1 [p_listener]
-  (locking (JR/the-ns 'MyCanvasEventService) (let [this nil l_listener (volatile! p_listener)]
-        (JR/invoke (MyCanvasEventService/jstatic_listenerList) :jm_add_2 (JR/class-name @l_listener) @l_listener))))
+  (locking (JR/the-ns 'MyCanvasEventService) (let [this nil l_listener p_listener]
+        (JR/invoke (MyCanvasEventService/jstatic_listenerList) :jm_add_2 (JR/class-name l_listener) l_listener))))
 
     
 (defn jm_removeListener_1 [p_listener]
-  (locking (JR/the-ns 'MyCanvasEventService) (let [this nil l_listener (volatile! p_listener)]
-        (JR/invoke (MyCanvasEventService/jstatic_listenerList) :jm_remove_2 (JR/class-name @l_listener) @l_listener))))
+  (locking (JR/the-ns 'MyCanvasEventService) (let [this nil l_listener p_listener]
+        (JR/invoke (MyCanvasEventService/jstatic_listenerList) :jm_remove_2 (JR/class-name l_listener) l_listener))))
 
     
 (defn jm_fire_1 [p_evt]
-  (locking (JR/the-ns 'MyCanvasEventService) (let [this nil l_evt (volatile! p_evt) l_listeners (volatile! nil) l_i (volatile! nil)]
+  (locking (JR/the-ns 'MyCanvasEventService) (let [this nil l_evt p_evt l_listeners (volatile! nil) l_i (volatile! nil)]
         (vreset! l_listeners (JR/invoke (MyCanvasEventService/jstatic_listenerList) :jm_getListenerList_0))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i (JR/alen @l_listeners)) (do (vreset! l_i (JR/i32w (unchecked-add @l_i 2))))
             (if (JR/eq (JR/aget* @l_listeners @l_i) (JR/class-name (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1)))))
                 (do
-                (if (== (JR/invoke (JR/invoke @l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_DELETE)) 0)
+                (if (== (JR/invoke (JR/invoke l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_DELETE)) 0)
                     (do
-                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_delete_1 @l_evt))
-                    (if (== (JR/invoke (JR/invoke @l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_DUPLICATE)) 0)
+                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_delete_1 l_evt))
+                    (if (== (JR/invoke (JR/invoke l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_DUPLICATE)) 0)
                     (do
-                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_duplicate_1 @l_evt))
-                    (if (== (JR/invoke (JR/invoke @l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_SELECT)) 0)
+                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_duplicate_1 l_evt))
+                    (if (== (JR/invoke (JR/invoke l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_SELECT)) 0)
                     (do
-                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_select_1 @l_evt))
-                    (if (== (JR/invoke (JR/invoke @l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_ROTATE)) 0)
+                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_select_1 l_evt))
+                    (if (== (JR/invoke (JR/invoke l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_ROTATE)) 0)
                     (do
-                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_rotate_1 @l_evt))
-                    (if (== (JR/invoke (JR/invoke @l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_EXPLODE)) 0)
+                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_rotate_1 l_evt))
+                    (if (== (JR/invoke (JR/invoke l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_EXPLODE)) 0)
                     (do
-                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_explode_1 @l_evt))
-                    (if (== (JR/invoke (JR/invoke @l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_AUTOEXPLODE)) 0)
+                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_explode_1 l_evt))
+                    (if (== (JR/invoke (JR/invoke l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_AUTOEXPLODE)) 0)
                     (do
-                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_autoExplode_1 @l_evt))
-                    (if (== (JR/invoke (JR/invoke @l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_CENTER)) 0)
+                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_autoExplode_1 l_evt))
+                    (if (== (JR/invoke (JR/invoke l_evt :jm_getCommand_0) :jm_compareTo_1 (MyCanvasEventService/jstatic_CENTER)) 0)
                     (do
-                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_center_1 @l_evt))))))))))))))))
+                    (JR/invoke (JR/aget* @l_listeners (JR/i32w (unchecked-add @l_i 1))) :jm_center_1 l_evt))))))))))))))))
 
 
 

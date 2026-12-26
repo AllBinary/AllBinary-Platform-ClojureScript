@@ -55,8 +55,8 @@
 
     
 (defn jm_setWebappPath_1 [this p_path]
-  (locking this (let [ l_path (volatile! p_path)]
-        (JR/fset this :path @l_path)
+  (locking this (let [ l_path p_path]
+        (JR/fset this :path l_path)
         (if (not (or (JR/invoke (JR/fget this :path) :jm_endsWith_1 "\\") (JR/invoke (JR/fget this :path) :jm_endsWith_1 "/")))
             (do
             (JR/fset this :path (str (JR/s (JR/fget this :path)) (JR/s "\\"))))))))

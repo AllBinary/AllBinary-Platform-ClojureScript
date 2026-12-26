@@ -133,8 +133,8 @@
 
     
 (defn jm_put_3_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_ [p_specialMessage p_anyType p_functionName]
-  (locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName)]
-        (FileLog/jm_put_4 @l_specialMessage @l_anyType @l_functionName nil))))
+  (locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName]
+        (FileLog/jm_put_4 l_specialMessage l_anyType l_functionName nil))))
 
 (declare jm_put_3_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_ jm_put_3_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_)
 (defn jm_put_3 [& jargs]
@@ -142,7 +142,7 @@
 
     
 (defn jm_put_4_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_Ljava_lang_Throwable_ [p_specialMessage p_anyType p_functionName p_exception]
-  (locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_length (volatile! nil) l_className (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType p_anyType l_functionName (volatile! p_functionName) l_exception p_exception l_length (volatile! nil) l_className (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (= (FileLog/jstatic_firstTime) true)
                 (do
@@ -163,10 +163,10 @@
             (if (nil? @l_specialMessage)
                 (do
                 (vreset! l_specialMessage (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
-            (if (some? (JR/class-name @l_anyType))
+            (if (some? (JR/class-name l_anyType))
                 (do
-                (vreset! l_className (JR/new-string (JR/class-name @l_anyType)))))
-            (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
+                (vreset! l_className (JR/new-string (JR/class-name l_anyType)))))
+            (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage l_exception))
             (JR/invoke (FileLog/jstatic_fileOut) :jm_write_3 @l_message 0 (JR/slength @l_message))
             (JR/invoke (FileLog/jstatic_fileOut) :jm_newLine_0)
             (JR/invoke (FileLog/jstatic_fileOut) :jm_flush_0)
@@ -181,12 +181,12 @@
 
     
 (defn jm_put_3_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_ [p_specialMessage p_className p_functionName]
-  (locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName)]
-        (FileLog/jm_put_4 @l_specialMessage @l_className @l_functionName nil))))
+  (locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName]
+        (FileLog/jm_put_4 l_specialMessage l_className l_functionName nil))))
 
     
 (defn jm_put_4_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_Ljava_lang_Exception_ [p_specialMessage p_className p_functionName p_exception]
-  (locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_length (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_className p_className l_functionName (volatile! p_functionName) l_exception p_exception l_length (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (= (FileLog/jstatic_firstTime) true)
                 (do
@@ -206,7 +206,7 @@
             (if (nil? @l_specialMessage)
                 (do
                 (vreset! l_specialMessage (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
-            (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
+            (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 l_className @l_functionName @l_specialMessage l_exception))
             (JR/invoke (FileLog/jstatic_fileOut) :jm_write_3 @l_message 0 (JR/slength @l_message))
             (JR/invoke (FileLog/jstatic_fileOut) :jm_newLine_0)
             (JR/invoke (FileLog/jstatic_fileOut) :jm_flush_0)

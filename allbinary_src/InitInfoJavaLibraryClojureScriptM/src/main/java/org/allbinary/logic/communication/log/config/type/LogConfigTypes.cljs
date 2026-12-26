@@ -68,10 +68,10 @@
 
     
 (defn jm_getInstance_1 [p_node]
-  (let [this nil l_node (volatile! p_node) l_nameValueNode (volatile! nil) l_name (volatile! nil) l_descriptionValueNode (volatile! nil) l_description (volatile! nil) l_availableLogConfigTypes (volatile! nil) l_size (volatile! nil) l_logConfigType (volatile! nil) l_index (volatile! nil)](JR/method
-        (vreset! l_nameValueNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'LogConfigTypeData :jm_getInstance_0) :NAME) (JR/invoke @l_node :jm_getChildNodes_0)))
+  (let [this nil l_node p_node l_nameValueNode (volatile! nil) l_name (volatile! nil) l_descriptionValueNode (volatile! nil) l_description (volatile! nil) l_availableLogConfigTypes (volatile! nil) l_size (volatile! nil) l_logConfigType (volatile! nil) l_index (volatile! nil)](JR/method
+        (vreset! l_nameValueNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'LogConfigTypeData :jm_getInstance_0) :NAME) (JR/invoke l_node :jm_getChildNodes_0)))
         (vreset! l_name (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_nameValueNode))
-        (vreset! l_descriptionValueNode (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/fget (JR/scall 'LogConfigTypeData :jm_getInstance_0) :DESCRIPTION) (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_descriptionValueNode (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/fget (JR/scall 'LogConfigTypeData :jm_getInstance_0) :DESCRIPTION) (JR/invoke l_node :jm_getChildNodes_0)))
         (if (some? @l_descriptionValueNode)
             (do
             (vreset! l_description (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_descriptionValueNode))))

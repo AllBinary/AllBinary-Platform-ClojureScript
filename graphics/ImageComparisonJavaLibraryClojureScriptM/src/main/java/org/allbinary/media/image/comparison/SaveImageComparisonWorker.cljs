@@ -48,15 +48,15 @@
 
     
 (defn jm_onImageComparisonResultsEvent_1 [this p_imageComparisonResultsEvent]
-  (let [ l_imageComparisonResultsEvent (volatile! p_imageComparisonResultsEvent)]
-        (JR/invoke (JR/fget this :imageComparisonInfoVector) :jm_add_1 @l_imageComparisonResultsEvent)
+  (let [ l_imageComparisonResultsEvent p_imageComparisonResultsEvent]
+        (JR/invoke (JR/fget this :imageComparisonInfoVector) :jm_add_1 l_imageComparisonResultsEvent)
         (JR/invoke this :jm_run_0)))
 (JR/signature 'SaveImageComparisonWorker :jm_onImageComparisonResultsEvent_1 "Lorg/allbinary/media/image/comparison/ImageComparisonResultsEvent;" 'jm_onImageComparisonResultsEvent_1)
 
     
 (defn jm_onEvent_1 [this p_allBinaryEventObject]
-  (let [ l_allBinaryEventObject (volatile! p_allBinaryEventObject)]
-        (JR/invoke this :jm_onImageComparisonResultsEvent_1 @l_allBinaryEventObject)))
+  (let [ l_allBinaryEventObject p_allBinaryEventObject]
+        (JR/invoke this :jm_onImageComparisonResultsEvent_1 l_allBinaryEventObject)))
 (JR/signature 'SaveImageComparisonWorker :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
@@ -66,8 +66,8 @@
 
     
 (defn jm_setRunning_1 [this p_running]
-  (locking this (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running))))
+  (locking this (let [ l_running p_running]
+        (JR/fset this :running l_running))))
 (JR/signature 'SaveImageComparisonWorker :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     

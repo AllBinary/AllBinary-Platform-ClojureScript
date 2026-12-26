@@ -35,8 +35,8 @@
 
     
 (defn jinit_2 [this p_aBasicUserRole p_aUserFactoryInterface]
-  (let [ l_aBasicUserRole (volatile! p_aBasicUserRole) l_aUserFactoryInterface (volatile! p_aUserFactoryInterface)]
-        (UserRole/jinit_2 this @l_aBasicUserRole @l_aUserFactoryInterface) (jinitfields this)
+  (let [ l_aBasicUserRole p_aBasicUserRole l_aUserFactoryInterface p_aUserFactoryInterface]
+        (UserRole/jinit_2 this l_aBasicUserRole l_aUserFactoryInterface) (jinitfields this)
         (JR/invoke (UserRoleB/jstatic_roleVector) :jm_add_1 this))
   this)
 
@@ -45,19 +45,19 @@
 
     
 (defn jm_getRole_1 [p_role]
-  (locking (JR/the-ns 'UserRoleB) (let [this nil l_role (volatile! p_role) l_roleVector (volatile! nil) l_size (volatile! nil) l_userRole (volatile! nil) l_index (volatile! nil)](JR/method
+  (locking (JR/the-ns 'UserRoleB) (let [this nil l_role p_role l_roleVector (volatile! nil) l_size (volatile! nil) l_userRole (volatile! nil) l_index (volatile! nil)](JR/method
         (JR/scall 'UserRoleFactory :jm_getInstance_0)
-        (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_role))
+        (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 l_role))
             (do
             (vreset! l_roleVector (UserRoleB/jm_getAll_0))
             (vreset! l_size (JR/invoke @l_roleVector :jm_size_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_userRole (JR/invoke @l_roleVector :jm_get_1 @l_index))
-                (if (== (JR/invoke @l_role :jm_compareTo_1 (JR/to-string-of @l_userRole)) 0)
+                (if (== (JR/invoke l_role :jm_compareTo_1 (JR/to-string-of @l_userRole)) 0)
                     (do
                     (JR/jreturn @l_userRole)))))))
-        (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Unable to get role - Unknown Role = ") (JR/s @l_role))))))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Unable to get role - Unknown Role = ") (JR/s l_role))))))))
 
     
 (defn jm_getAll_0 []

@@ -42,8 +42,8 @@
 
     
 (defn jinit_1 [this p_databaseConnectionInfoInterface]
-  (let [ l_databaseConnectionInfoInterface (volatile! p_databaseConnectionInfoInterface)]
-        (AbSqlBasic/jinit_1 this @l_databaseConnectionInfoInterface) (jinitfields this))
+  (let [ l_databaseConnectionInfoInterface p_databaseConnectionInfoInterface]
+        (AbSqlBasic/jinit_1 this l_databaseConnectionInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_databaseConnectionInfoInterface ]
@@ -51,8 +51,8 @@
 
     
 (defn jm_setTableName_1 [this p_tableName]
-  (let [ l_tableName (volatile! p_tableName)]
-        (JR/fset this :tableName @l_tableName)))
+  (let [ l_tableName p_tableName]
+        (JR/fset this :tableName l_tableName)))
 (JR/signature 'AbSqlTable :jm_setTableName_1 "Ljava/lang/String;" 'jm_setTableName_1)
 
     
@@ -62,18 +62,18 @@
 
     
 (defn jm_createTable_1 [this p_data]
-  (locking this (let [ l_data (volatile! p_data) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_data p_data l_e (volatile! nil)](JR/method
         (try (do
-            (JR/invoke this :jm_executeSQLStatement_1 @l_data)
+            (JR/invoke this :jm_executeSQLStatement_1 l_data)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s (JR/fget this :TABLE_CREATION_SUCCESS)) (JR/s (JR/fget this :tableName)))) (JR/s " with statement: "))) (JR/s @l_data)) this (JR/fget this :METHOD_CREATED_TABLE))))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s (JR/fget this :TABLE_CREATION_SUCCESS)) (JR/s (JR/fget this :tableName)))) (JR/s " with statement: "))) (JR/s l_data)) this (JR/fget this :METHOD_CREATED_TABLE))))
             (JR/jreturn (str (JR/s (JR/fget this :tableName)) (JR/s (JR/fget (JR/fget this :sqlStrings) :CREATE_RETURN)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGINGERROR))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s (str (JR/s (str (JR/s "Table Creation Failed: ") (JR/s (JR/fget this :tableName)))) (JR/s " with statement: "))) (JR/s @l_data)) this (JR/fget this :METHOD_CREATED_TABLE) @l_e)))
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s (str (JR/s (str (JR/s "Table Creation Failed: ") (JR/s (JR/fget this :tableName)))) (JR/s " with statement: "))) (JR/s l_data)) this (JR/fget this :METHOD_CREATED_TABLE) @l_e)))
             (JR/jreturn (str (JR/s (str (JR/s "Failed to Create ") (JR/s (JR/fget this :tableName)))) (JR/s " table.")))) :else (throw jt)))))))))
 (JR/signature 'AbSqlTable :jm_createTable_1 "Ljava/lang/String;" 'jm_createTable_1)
 

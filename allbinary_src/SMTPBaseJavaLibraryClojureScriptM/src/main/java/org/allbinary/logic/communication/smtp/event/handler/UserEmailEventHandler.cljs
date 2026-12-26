@@ -44,19 +44,19 @@
 
     
 (defn jm_receiveEmailInfo_2 [this p_userEmailEventNameData p_emailInfo]
-  (locking this (let [ l_userEmailEventNameData (volatile! p_userEmailEventNameData) l_emailInfo (volatile! p_emailInfo)]
-        (JR/fset this :userEmailEventNameData @l_userEmailEventNameData)
-        (JR/fset this :emailInfo @l_emailInfo)
+  (locking this (let [ l_userEmailEventNameData p_userEmailEventNameData l_emailInfo p_emailInfo]
+        (JR/fset this :userEmailEventNameData l_userEmailEventNameData)
+        (JR/fset this :emailInfo l_emailInfo)
         (JR/invoke this :jm_fireEmailEvent_0))))
 (JR/signature 'UserEmailEventHandler :jm_receiveEmailInfo_2 "Lorg/allbinary/logic/communication/smtp/event/UserEmailEventNameData;Lorg/allbinary/logic/communication/smtp/info/EmailInfo;" 'jm_receiveEmailInfo_2)
 
     
 (defn jm_addListener_1_oLorg_allbinary_util_BasicArrayList_ [this p_vector]
-  (locking this (let [ l_vector (volatile! p_vector) l_size (volatile! nil) l_userEmailEventListenerInterface (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_size (JR/invoke @l_vector :jm_size_0))
+  (locking this (let [ l_vector p_vector l_size (volatile! nil) l_userEmailEventListenerInterface (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_size (JR/invoke l_vector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_userEmailEventListenerInterface (JR/invoke @l_vector :jm_get_1 @l_index))
+            (vreset! l_userEmailEventListenerInterface (JR/invoke l_vector :jm_get_1 @l_index))
             (JR/invoke this :jm_addListener_1 @l_userEmailEventListenerInterface))))))
 (JR/signature 'UserEmailEventHandler :jm_addListener_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_addListener_1_oLorg_allbinary_util_BasicArrayList_)
 
@@ -66,14 +66,14 @@
 
     
 (defn jm_addListener_1_oLorg_allbinary_logic_communication_smtp_event_UserEmailEventListenerInterface_ [this p_emailEventListenerInterface]
-  (locking this (let [ l_emailEventListenerInterface (volatile! p_emailEventListenerInterface)]
-        (JR/invoke (JR/fget this :emailVector) :jm_add_1 @l_emailEventListenerInterface))))
+  (locking this (let [ l_emailEventListenerInterface p_emailEventListenerInterface]
+        (JR/invoke (JR/fget this :emailVector) :jm_add_1 l_emailEventListenerInterface))))
 (JR/signature 'UserEmailEventHandler :jm_addListener_1 "Lorg/allbinary/logic/communication/smtp/event/UserEmailEventListenerInterface;" 'jm_addListener_1_oLorg_allbinary_logic_communication_smtp_event_UserEmailEventListenerInterface_)
 
     
 (defn jm_removeListener_1 [this p_emailEventListenerInterface]
-  (locking this (let [ l_emailEventListenerInterface (volatile! p_emailEventListenerInterface)]
-        (JR/invoke (JR/fget this :emailVector) :jm_remove_1 @l_emailEventListenerInterface))))
+  (locking this (let [ l_emailEventListenerInterface p_emailEventListenerInterface]
+        (JR/invoke (JR/fget this :emailVector) :jm_remove_1 l_emailEventListenerInterface))))
 (JR/signature 'UserEmailEventHandler :jm_removeListener_1 "Lorg/allbinary/logic/communication/smtp/event/UserEmailEventListenerInterface;" 'jm_removeListener_1)
 
     

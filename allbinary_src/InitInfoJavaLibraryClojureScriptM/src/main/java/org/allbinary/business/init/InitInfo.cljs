@@ -90,11 +90,11 @@
 
     
 (defn jm_set_1 [this p_hashMap]
-  (locking this (let [ l_hashMap (volatile! p_hashMap) l_e (volatile! nil)]
+  (locking this (let [ l_hashMap p_hashMap l_e (volatile! nil)]
         (try (do
-            (JR/fset this :testing (JR/invoke @l_hashMap :jm_get_1 (JR/fget this :TESTING)))
-            (JR/fset this :mainPath (AbPath/jnew_2 (JR/invoke @l_hashMap :jm_get_1 (JR/fget this :MAINPATH)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
-            (JR/fset this :testHtmlPath (AbPath/jnew_2 (JR/invoke @l_hashMap :jm_get_1 (JR/fget this :TESTHTMLPATH)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
+            (JR/fset this :testing (JR/invoke l_hashMap :jm_get_1 (JR/fget this :TESTING)))
+            (JR/fset this :mainPath (AbPath/jnew_2 (JR/invoke l_hashMap :jm_get_1 (JR/fget this :MAINPATH)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+            (JR/fset this :testHtmlPath (AbPath/jnew_2 (JR/invoke l_hashMap :jm_get_1 (JR/fget this :TESTHTMLPATH)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRELOADERERROR))
@@ -120,8 +120,8 @@
 
     
 (defn jm_setHasRead_1 [this p_value]
-  (locking this (let [ l_value (volatile! p_value)]
-        (JR/fset this :hasRead @l_value))))
+  (locking this (let [ l_value p_value]
+        (JR/fset this :hasRead l_value))))
 (JR/signature 'InitInfo :jm_setHasRead_1 "Z" 'jm_setHasRead_1)
 
     
@@ -131,7 +131,7 @@
             (if (not (JR/fget this :hasRead))
                 (do
                 (JR/fset this :hasRead true)
-                (JR/invoke this :jm_get_0))))
+                (InitInfo/jm_get_0 this))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRELOADERERROR))
@@ -143,7 +143,7 @@
 (defn jm_isTesting_0 [this]
   (let [ l_e (volatile! nil)](JR/method
         (try (do
-            (JR/invoke this :jm_updateIfNeeded_0)
+            (InitInfo/jm_updateIfNeeded_0 this)
             (JR/jreturn (JR/invoke (JR/scall 'BooleanUtil :jm_getInstance_0) :jm_getFromString_1 (JR/fget this :testing))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -155,13 +155,13 @@
     
 (defn jm_getTesting_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (InitInfo/jm_updateIfNeeded_0 this)
         (JR/fget this :testing)))
 
     
 (defn jm_getTestHtmlPath_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (InitInfo/jm_updateIfNeeded_0 this)
         (if (some? (JR/fget this :testHtmlPath))
             (do
             (JR/to-string-of (JR/fget this :testHtmlPath)))
@@ -171,7 +171,7 @@
     
 (defn jm_getMainPath_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (InitInfo/jm_updateIfNeeded_0 this)
         (if (some? (JR/fget this :mainPath))
             (do
             (JR/to-string-of (JR/fget this :mainPath)))
@@ -180,38 +180,38 @@
 
     
 (defn jm_setTesting_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testing @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :testing l_value)))
 (JR/signature 'InitInfo :jm_setTesting_1 "Ljava/lang/String;" 'jm_setTesting_1)
 
     
 (defn jm_setTestHtmlPath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testHtmlPath @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :testHtmlPath l_value)))
 (JR/signature 'InitInfo :jm_setTestHtmlPath_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_setTestHtmlPath_1)
 
     
 (defn jm_setMainPath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :mainPath @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :mainPath l_value)))
 (JR/signature 'InitInfo :jm_setMainPath_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_setMainPath_1)
 
     
 (defn jm_isMainPathValid_1 [this p_abPath]
-  (let [ l_abPath (volatile! p_abPath)]
+  (let [ l_abPath p_abPath]
         true))
 (JR/signature 'InitInfo :jm_isMainPathValid_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_isMainPathValid_1)
 
     
 (defn jm_isTestHtmlPathValid_1 [this p_abPath]
-  (let [ l_abPath (volatile! p_abPath)]
+  (let [ l_abPath p_abPath]
         true))
 (JR/signature 'InitInfo :jm_isTestHtmlPathValid_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_isTestHtmlPathValid_1)
 
     
 (defn jm_isTestingValid_1 [this p_testing]
-  (let [ l_testing (volatile! p_testing)]
-        (JR/invoke (JR/scall 'BooleanUtil :jm_getInstance_0) :jm_isStringBoolean_1 @l_testing)))
+  (let [ l_testing p_testing]
+        (JR/invoke (JR/scall 'BooleanUtil :jm_getInstance_0) :jm_isStringBoolean_1 l_testing)))
 (JR/signature 'InitInfo :jm_isTestingValid_1 "Ljava/lang/String;" 'jm_isTestingValid_1)
 
     

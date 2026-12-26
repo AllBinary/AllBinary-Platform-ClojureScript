@@ -35,10 +35,10 @@
 
     
 (defn jinit_2 [this p_name p_gameInputProcessorInterface]
-  (let [ l_name (volatile! p_name) l_gameInputProcessorInterface (volatile! p_gameInputProcessorInterface)]
+  (let [ l_name p_name l_gameInputProcessorInterface p_gameInputProcessorInterface]
         (PlayerGameInput/jinit_3 this (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32w (unchecked-negate (JR/c2i 1)))) (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :gameInputProcessorInterface @l_gameInputProcessorInterface))
+        (JR/fset this :name l_name)
+        (JR/fset this :gameInputProcessorInterface l_gameInputProcessorInterface))
   this)
 
 (defn jnew_2 [p_name p_gameInputProcessorInterface ]

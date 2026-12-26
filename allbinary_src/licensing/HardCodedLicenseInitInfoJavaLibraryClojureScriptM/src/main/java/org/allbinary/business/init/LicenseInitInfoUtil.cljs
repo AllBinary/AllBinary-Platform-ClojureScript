@@ -48,7 +48,7 @@
 
     
 (defn jm_setFilePath_1 [this p_filePath]
-  (locking this (let [ l_filePath (volatile! p_filePath)]
+  (locking this (let [ l_filePath p_filePath]
         nil)))
 (JR/signature 'LicenseInitInfoUtil :jm_setFilePath_1 "Ljava/lang/String;" 'jm_setFilePath_1)
 
@@ -64,7 +64,7 @@
 
     
 (defn jm_write_1 [this p_initData]
-  (locking this (let [ l_initData (volatile! p_initData)]
+  (locking this (let [ l_initData p_initData]
         nil)))
 (JR/signature 'LicenseInitInfoUtil :jm_write_1 "Lorg/allbinary/business/init/LicenseInitInfo;" 'jm_write_1)
 
@@ -75,7 +75,7 @@
 
     
 (defn jm_readAgain_1 [this p_initializeCounter]
-  (locking this (let [ l_initializeCounter (volatile! p_initializeCounter) l_licenseInitInfo (volatile! nil)]
+  (locking this (let [ l_initializeCounter p_initializeCounter l_licenseInitInfo (volatile! nil)]
         (vreset! l_licenseInitInfo (LicenseInitInfo/jnew_0))
         (JR/invoke @l_licenseInitInfo :jm_clearServers_0)
         (JR/invoke @l_licenseInitInfo :jm_addServer_1 (JR/fget this :OFFICIAL_ALLBINARY_SERVICES_SERVER))

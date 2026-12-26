@@ -57,13 +57,13 @@
 
     
 (defn jm_setRunning_1 [this p_running]
-  (locking this (let [ l_running (volatile! p_running)]
+  (locking this (let [ l_running p_running]
         nil)))
 (JR/signature 'LicenseUtil :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_shouldWait_1 [this p_commandListener]
-  (let [ l_commandListener (volatile! p_commandListener)]
+  (let [ l_commandListener p_commandListener]
         (JR/invoke this :jm_isRunning_0)))
 (JR/signature 'LicenseUtil :jm_shouldWait_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_shouldWait_1)
 

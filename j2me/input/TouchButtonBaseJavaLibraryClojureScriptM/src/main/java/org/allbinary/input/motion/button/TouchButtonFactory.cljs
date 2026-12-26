@@ -64,15 +64,15 @@
 
     
 (defn jm_toggle_2 [this p_save p_list]
-  (locking this (let [ l_save (volatile! p_save) l_list (volatile! p_list)]
-        (if (not (JR/eq @l_list (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0)))
+  (locking this (let [ l_save p_save l_list p_list]
+        (if (not (JR/eq l_list (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0)))
             (do
-            (JR/fset this :savedList @l_list)
+            (JR/fset this :savedList l_list)
             (if (not (JR/fget this :saved))
                 (do
                 (JR/fset this :list (JR/fget this :savedList)))))
             (do
-            (if @l_save
+            (if l_save
                 (do
                 (if (not (JR/fget this :saved))
                     (do
@@ -88,11 +88,11 @@
 
     
 (defn jm_setList_1 [this p_list]
-  (let [ l_list (volatile! p_list)]
-        (if (nil? @l_list)
+  (let [ l_list p_list]
+        (if (nil? l_list)
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Null List"))))
-        (JR/fset this :list @l_list)))
+        (JR/fset this :list l_list)))
 (JR/signature 'TouchButtonFactory :jm_setList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setList_1)
 
     

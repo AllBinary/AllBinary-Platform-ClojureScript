@@ -52,15 +52,15 @@
 
     
 (defn jm_getInstance_1 [this p_transformInfoInterface]
-  (locking this (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_paymentTransactionInterface (volatile! nil) l_gatewayName (volatile! nil) l_paymentType (volatile! nil) l_paymentProcessorInterfaceFactoryInterface (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_transformInfoInterface p_transformInfoInterface l_paymentTransactionInterface (volatile! nil) l_gatewayName (volatile! nil) l_paymentType (volatile! nil) l_paymentProcessorInterfaceFactoryInterface (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_paymentTransactionInterface (JR/invoke (JR/scall 'PaymentTransactionInterfaceRequestFactory :jm_getInstance_0) :jm_getInstance_1 @l_transformInfoInterface))
+            (vreset! l_paymentTransactionInterface (JR/invoke (JR/scall 'PaymentTransactionInterfaceRequestFactory :jm_getInstance_0) :jm_getInstance_1 l_transformInfoInterface))
             (vreset! l_gatewayName (JR/invoke (JR/invoke @l_paymentTransactionInterface :jm_getOrderHistory_0) :jm_getPaymentMethod_0))
             (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_gatewayName))
                 (do
                 (vreset! l_paymentType (JR/invoke (JR/scall 'PaymentTypeUtil :jm_getInstance_0) :jm_get_1 @l_gatewayName))
                 (vreset! l_paymentProcessorInterfaceFactoryInterface (JR/invoke @l_paymentType :jm_getPaymentProcessorInterfaceFactoryInterface_0))
-                (JR/jreturn (JR/invoke @l_paymentProcessorInterfaceFactoryInterface :jm_getInstance_2 @l_transformInfoInterface @l_paymentTransactionInterface))))
+                (JR/jreturn (JR/invoke @l_paymentProcessorInterfaceFactoryInterface :jm_getInstance_2 l_transformInfoInterface @l_paymentTransactionInterface))))
             (JR/jthrow (JR/jvm-new java.lang.Exception "Error Getting PaymentProcessorInterface")))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

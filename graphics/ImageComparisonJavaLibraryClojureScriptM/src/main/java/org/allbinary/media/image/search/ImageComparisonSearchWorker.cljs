@@ -39,10 +39,10 @@
 
     
 (defn jinit_1 [this p_imageSearchConstraintsInterface]
-  (let [ l_imageSearchConstraintsInterface (volatile! p_imageSearchConstraintsInterface)]
+  (let [ l_imageSearchConstraintsInterface p_imageSearchConstraintsInterface]
     (BasicEventHandler/jinit_0 this) (jinitfields this)
         (JR/fset this :imageComparisonInfoVector (BasicArrayListD/jnew_0))
-        (JR/fset this :imageSearchConstraintsInterface @l_imageSearchConstraintsInterface))
+        (JR/fset this :imageSearchConstraintsInterface l_imageSearchConstraintsInterface))
   this)
 
 (defn jnew_1 [p_imageSearchConstraintsInterface ]
@@ -50,15 +50,15 @@
 
     
 (defn jm_onImageComparisonResultsEvent_1 [this p_imageComparisonResultsEvent]
-  (let [ l_imageComparisonResultsEvent (volatile! p_imageComparisonResultsEvent)]
-        (JR/invoke (JR/fget this :imageComparisonInfoVector) :jm_add_1 (JR/invoke @l_imageComparisonResultsEvent :jm_getImageComparisonResult_0))
+  (let [ l_imageComparisonResultsEvent p_imageComparisonResultsEvent]
+        (JR/invoke (JR/fget this :imageComparisonInfoVector) :jm_add_1 (JR/invoke l_imageComparisonResultsEvent :jm_getImageComparisonResult_0))
         (JR/invoke this :jm_run_0)))
 (JR/signature 'ImageComparisonSearchWorker :jm_onImageComparisonResultsEvent_1 "Lorg/allbinary/media/image/comparison/ImageComparisonResultsEvent;" 'jm_onImageComparisonResultsEvent_1)
 
     
 (defn jm_onEvent_1 [this p_allBinaryEventObject]
-  (let [ l_allBinaryEventObject (volatile! p_allBinaryEventObject)]
-        (JR/invoke this :jm_onImageComparisonResultsEvent_1 @l_allBinaryEventObject)))
+  (let [ l_allBinaryEventObject p_allBinaryEventObject]
+        (JR/invoke this :jm_onImageComparisonResultsEvent_1 l_allBinaryEventObject)))
 (JR/signature 'ImageComparisonSearchWorker :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
@@ -68,8 +68,8 @@
 
     
 (defn jm_setRunning_1 [this p_running]
-  (locking this (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running))))
+  (locking this (let [ l_running p_running]
+        (JR/fset this :running l_running))))
 (JR/signature 'ImageComparisonSearchWorker :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     

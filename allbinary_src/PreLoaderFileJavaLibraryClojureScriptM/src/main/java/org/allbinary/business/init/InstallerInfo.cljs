@@ -111,19 +111,19 @@
 
     
 (defn jm_setHasRead_1 [p_value]
-  (locking (JR/the-ns 'InstallerInfo) (let [this nil l_value (volatile! p_value)]
-        (InstallerInfo/jstatic_set_hasRead @l_value))))
+  (locking (JR/the-ns 'InstallerInfo) (let [this nil l_value p_value]
+        (InstallerInfo/jstatic_set_hasRead l_value))))
 
     
 (defn jm_setUserName_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName)]
-        (InstallerInfo/jstatic_set_userName @l_userName)))
+  (let [ l_userName p_userName]
+        (InstallerInfo/jstatic_set_userName l_userName)))
 (JR/signature 'InstallerInfo :jm_setUserName_1 "Ljava/lang/String;" 'jm_setUserName_1)
 
     
 (defn jm_setPassword_1 [this p_password]
-  (let [ l_password (volatile! p_password)]
-        (InstallerInfo/jstatic_set_password @l_password)))
+  (let [ l_password p_password]
+        (InstallerInfo/jstatic_set_password l_password)))
 (JR/signature 'InstallerInfo :jm_setPassword_1 "Ljava/lang/String;" 'jm_setPassword_1)
 
     
@@ -132,7 +132,7 @@
         (if (not (InstallerInfo/jstatic_hasRead))
             (do
             (InstallerInfo/jstatic_set_hasRead true)
-            (JR/invoke this :jm_read_0)
+            (InstallerInfo/jm_read_0 this)
             (if (or (nil? (InstallerInfo/jstatic_userName)) (nil? (InstallerInfo/jstatic_password)))
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRELOADER))
@@ -142,20 +142,20 @@
     
 (defn jm_getUserName_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (InstallerInfo/jm_updateIfNeeded_0 this)
         (InstallerInfo/jstatic_userName)))
 
     
 (defn jm_getPassword_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (InstallerInfo/jm_updateIfNeeded_0 this)
         (InstallerInfo/jstatic_password)))
 
     
 (defn jm_isValid_2 [this p_userName p_password]
-  (let [ l_userName (volatile! p_userName) l_password (volatile! p_password)](JR/method
-        (JR/invoke this :jm_updateIfNeeded_0)
-        (if (and (and (and (some? (InstallerInfo/jstatic_userName)) (== (JR/invoke (InstallerInfo/jstatic_userName) :jm_compareTo_1 @l_userName) 0)) (some? (InstallerInfo/jstatic_password))) (== (JR/invoke (InstallerInfo/jstatic_password) :jm_compareTo_1 @l_password) 0))
+  (let [ l_userName p_userName l_password p_password](JR/method
+        (InstallerInfo/jm_updateIfNeeded_0 this)
+        (if (and (and (and (some? (InstallerInfo/jstatic_userName)) (== (JR/invoke (InstallerInfo/jstatic_userName) :jm_compareTo_1 l_userName) 0)) (some? (InstallerInfo/jstatic_password))) (== (JR/invoke (InstallerInfo/jstatic_password) :jm_compareTo_1 l_password) 0))
             (do
             (JR/jreturn true)))
         false)))

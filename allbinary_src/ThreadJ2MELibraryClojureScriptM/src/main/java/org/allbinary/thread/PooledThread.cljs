@@ -40,10 +40,10 @@
 
     
 (defn jinit_1 [this p_threadPool]
-  (let [ l_threadPool (volatile! p_threadPool)]
-        (JR/jsuper-init this 'java.lang.Thread [(JR/invoke @l_threadPool :jm_createName_0)]) (jinitfields this)
+  (let [ l_threadPool p_threadPool]
+        (JR/jsuper-init this 'java.lang.Thread [(JR/invoke l_threadPool :jm_createName_0)]) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/fset this :threadPool @l_threadPool))
+        (JR/fset this :threadPool l_threadPool))
   this)
 
 (defn jnew_1 [p_threadPool ]

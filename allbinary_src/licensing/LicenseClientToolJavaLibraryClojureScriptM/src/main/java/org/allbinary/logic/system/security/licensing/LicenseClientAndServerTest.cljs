@@ -35,13 +35,13 @@
 
     
 (defn jinit_1 [this p_options]
-  (let [ l_options (volatile! p_options) l_index (volatile! nil) l_file (volatile! nil) l_reader (volatile! nil) l_lineNumberReader (volatile! nil)]
+  (let [ l_options p_options l_index (volatile! nil) l_file (volatile! nil) l_reader (volatile! nil) l_lineNumberReader (volatile! nil)]
     nil (jinitfields this)
         (JR/invoke (JR/scall 'LicenseInitInfoUtil :jm_getInstance_0) :jm_setFilePath_1 (str (JR/s (JR/sget 'PrintLicenseInitInfo "PATH")) (JR/s (JR/fget (JR/scall 'PATH_GLOBALS :jm_getInstance_0) :INIT_PATH))))
         (do (vreset! l_index 1)
-            (JR/jfor false false (< @l_index (JR/alen @l_options)) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke (JR/fget this :vector) :jm_add_1 (JR/aget* @l_options @l_index))))
-        (if (< (JR/alen @l_options) 2)
+            (JR/jfor false false (< @l_index (JR/alen l_options)) (do (JR/vinc l_index 1 :int false))
+            (JR/invoke (JR/fget this :vector) :jm_add_1 (JR/aget* l_options @l_index))))
+        (if (< (JR/alen l_options) 2)
             (do
             (vreset! l_file (JR/jvm-new java.io.File (str (JR/s (JR/sget 'PrintLicenseInitInfo "PATH")) (JR/s "testlicenseservers.txt"))))
             (vreset! l_reader (JR/jvm-new java.io.FileReader @l_file))
@@ -93,9 +93,9 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_licensingTest (volatile! nil) l_logUtil (volatile! nil) l_e (volatile! nil)]
+  (let [this nil l_args p_args l_licensingTest (volatile! nil) l_logUtil (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_licensingTest (LicenseClientAndServerTest/jnew_1 @l_args))
+            (vreset! l_licensingTest (LicenseClientAndServerTest/jnew_1 l_args))
             (JR/invoke @l_licensingTest :jm_test_0))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

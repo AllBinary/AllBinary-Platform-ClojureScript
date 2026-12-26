@@ -45,8 +45,8 @@
 
     
 (defn jm_setLoader_1 [p_classLoader]
-  (locking (JR/the-ns 'WebappClassLoaderInfo) (let [this nil l_classLoader (volatile! p_classLoader)]
-        (WebappClassLoaderInfo/jstatic_set_classLoader @l_classLoader))))
+  (locking (JR/the-ns 'WebappClassLoaderInfo) (let [this nil l_classLoader p_classLoader]
+        (WebappClassLoaderInfo/jstatic_set_classLoader l_classLoader))))
 
     
 (defn jm_getLoader_0 []

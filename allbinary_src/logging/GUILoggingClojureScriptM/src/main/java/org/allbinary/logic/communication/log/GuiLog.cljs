@@ -54,9 +54,9 @@
 
     
 (defn jm_showDialog_1 [this p_msg]
-  (locking this (let [ l_msg (volatile! p_msg) l_error (volatile! nil) l_size (volatile! nil) l_x (volatile! nil) l_y (volatile! nil)]
+  (locking this (let [ l_msg p_msg l_error (volatile! nil) l_size (volatile! nil) l_x (volatile! nil) l_y (volatile! nil)]
         (vreset! l_error (JR/jvm-new javax.swing.JDialog))
-        (vreset! l_size (JR/i32w (unchecked-multiply (JR/slength @l_msg) 9)))
+        (vreset! l_size (JR/i32w (unchecked-multiply (JR/slength l_msg) 9)))
         (vreset! l_x @l_size)
         (if (> @l_x 550)
             (do
@@ -66,19 +66,19 @@
             (do
             (vreset! l_y 550)
             (JR/invoke @l_error :jm_setSize_2 @l_x @l_y)
-            (JR/invoke (JR/invoke @l_error :jm_getContentPane_0) :jm_add_1 (JR/jvm-new javax.swing.JScrollPane (JR/jvm-new javax.swing.JTextArea @l_msg))))
+            (JR/invoke (JR/invoke @l_error :jm_getContentPane_0) :jm_add_1 (JR/jvm-new javax.swing.JScrollPane (JR/jvm-new javax.swing.JTextArea l_msg))))
             (if (> @l_size 0)
             (do
             (vreset! l_y 50)
             (JR/invoke @l_error :jm_setSize_2 @l_x @l_y)
-            (JR/invoke (JR/invoke @l_error :jm_getContentPane_0) :jm_add_1 (JR/jvm-new javax.swing.JScrollPane (JR/jvm-new javax.swing.JLabel @l_msg))))))
+            (JR/invoke (JR/invoke @l_error :jm_getContentPane_0) :jm_add_1 (JR/jvm-new javax.swing.JScrollPane (JR/jvm-new javax.swing.JLabel l_msg))))))
         (JR/invoke @l_error :jm_show_0))))
 (JR/signature 'GuiLog :jm_showDialog_1 "Ljava/lang/String;" 'jm_showDialog_1)
 
     
 (defn jm_put_3_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_ [this p_specialMessage p_anyType p_functionName]
-  (locking this (let [ l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName)]
-        (JR/invoke this :jm_put_4 @l_specialMessage @l_anyType @l_functionName nil))))
+  (locking this (let [ l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName]
+        (JR/invoke this :jm_put_4 l_specialMessage l_anyType l_functionName nil))))
 (JR/signature 'GuiLog :jm_put_3 "Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;" 'jm_put_3_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_)
 
 (declare jm_put_3_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_ jm_put_3_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_)
@@ -87,9 +87,9 @@
 
     
 (defn jm_put_4_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_Ljava_lang_Exception_ [this p_specialMessage p_anyType p_functionName p_exception]
-  (locking this (let [ l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_data (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception l_data (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_data (JR/invoke (JR/fget this :logFormatUtil) :jm_get_4 @l_specialMessage (JR/class-name @l_anyType) @l_functionName @l_exception))
+            (vreset! l_data (JR/invoke (JR/fget this :logFormatUtil) :jm_get_4 l_specialMessage (JR/class-name l_anyType) l_functionName l_exception))
             (JR/invoke this :jm_showDialog_1 @l_data)
             (JR/println* @l_data)
             (JR/jreturn @l_data))
@@ -105,15 +105,15 @@
 
     
 (defn jm_put_3_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_ [this p_specialMessage p_className p_functionName]
-  (locking this (let [ l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName)]
-        (JR/invoke this :jm_put_4 @l_specialMessage @l_className @l_functionName nil))))
+  (locking this (let [ l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName]
+        (JR/invoke this :jm_put_4 l_specialMessage l_className l_functionName nil))))
 (JR/signature 'GuiLog :jm_put_3 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;" 'jm_put_3_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_)
 
     
 (defn jm_put_4_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_Ljava_lang_Exception_ [this p_specialMessage p_className p_functionName p_exception]
-  (locking this (let [ l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_data (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName l_exception p_exception l_data (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_data (JR/invoke (JR/fget this :logFormatUtil) :jm_get_4 @l_specialMessage @l_className @l_functionName @l_exception))
+            (vreset! l_data (JR/invoke (JR/fget this :logFormatUtil) :jm_get_4 l_specialMessage l_className l_functionName l_exception))
             (JR/invoke this :jm_showDialog_1 @l_data)
             (JR/println* @l_data)
             (JR/jreturn @l_data))

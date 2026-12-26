@@ -99,17 +99,17 @@
 
     
 (defn jm_getOutputStream_2 [this p_backupPath p_tableName]
-  (locking this (let [ l_backupPath (volatile! p_backupPath) l_tableName (volatile! p_tableName) l_fileName (volatile! nil) l_backupFilePath (volatile! nil) l_backupFile (volatile! nil) l_outputStream (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_backupPath p_backupPath l_tableName p_tableName l_fileName (volatile! nil) l_backupFilePath (volatile! nil) l_backupFile (volatile! nil) l_outputStream (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_fileName (str (JR/s @l_tableName) (JR/s (JR/fget this :EXTENSION))))
+            (vreset! l_fileName (str (JR/s l_tableName) (JR/s (JR/fget this :EXTENSION))))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :SAVING)) (JR/s @l_tableName)) this (JR/fget this :METHOD_GET_OUTPUT_STREAM))))
-            (vreset! l_backupFilePath (AbPath/jnew_2 @l_backupPath @l_fileName))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :SAVING)) (JR/s l_tableName)) this (JR/fget this :METHOD_GET_OUTPUT_STREAM))))
+            (vreset! l_backupFilePath (AbPath/jnew_2 l_backupPath @l_fileName))
             (vreset! l_backupFile (JR/scall 'AbFile :jm_createAbFile_1 @l_backupFilePath))
             (if (JR/invoke @l_backupFile :jm_exists_0)
                 (do
-                (JR/invoke this :jm_backupFile_3 @l_backupFilePath @l_backupPath @l_tableName)
+                (AbSqlTableUtil/jm_backupFile_3 this @l_backupFilePath l_backupPath l_tableName)
                 (JR/invoke @l_backupFile :jm_delete_0)))
             (JR/invoke @l_backupFile :jm_createNewFile_0)
             (vreset! l_outputStream (AbFileOutputStream/jnew_1 @l_backupFile))
@@ -124,14 +124,14 @@
 
     
 (defn jm_backupFile_3 [this p_path p_backupPath p_tableName]
-  (locking this (let [ l_path (volatile! p_path) l_backupPath (volatile! p_backupPath) l_tableName (volatile! p_tableName) l_calendar (volatile! nil) l_timeLong (volatile! nil) l_time (volatile! nil) l_stringBuffer (volatile! nil) l_fileName (volatile! nil) l_backupAbPath (volatile! nil) l_backupFileBak (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_path p_path l_backupPath p_backupPath l_tableName p_tableName l_calendar (volatile! nil) l_timeLong (volatile! nil) l_time (volatile! nil) l_stringBuffer (volatile! nil) l_fileName (volatile! nil) l_backupAbPath (volatile! nil) l_backupFileBak (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_calendar (java.util.Calendar/getInstance))
             (vreset! l_timeLong (long (JR/invoke @l_calendar :jm_getTimeInMillis_0)))
             (vreset! l_time (JR/to-string-of @l_timeLong))
             (vreset! l_stringBuffer (StringMaker/jnew_0))
-            (vreset! l_fileName (str (JR/s @l_tableName) (JR/s (JR/fget this :EXTENSION))))
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_backupPath)
+            (vreset! l_fileName (str (JR/s l_tableName) (JR/s (JR/fget this :EXTENSION))))
+            (JR/invoke @l_stringBuffer :jm_append_1 l_backupPath)
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
             (JR/invoke @l_stringBuffer :jm_append_1 @l_time)
             (vreset! l_backupAbPath (AbPath/jnew_1 (JR/to-string-of @l_stringBuffer)))
@@ -146,7 +146,7 @@
             (JR/scall 'Directory :jm_create_1 @l_backupAbPath)
             (vreset! l_backupFileBak (JR/scall 'AbFile :jm_createAbFile_1 (JR/invoke @l_backupAbPath :jm_toFileSystemString_0)))
             (JR/invoke @l_backupFileBak :jm_createNewFile_0)
-            (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_copy_2 @l_path @l_backupAbPath)
+            (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_copy_2 l_path @l_backupAbPath)
             (JR/jreturn true))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -158,30 +158,30 @@
 
     
 (defn jm_convertNewLines_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_stringBuffer (volatile! nil) l_index (volatile! nil) l_lastIndex (volatile! nil) l_nextLine (volatile! nil)]
+  (let [ l_value p_value l_stringBuffer (volatile! nil) l_index (volatile! nil) l_lastIndex (volatile! nil) l_nextLine (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (vreset! l_index 0)
         (vreset! l_lastIndex 0)
-        (JR/jwhile true false (< @l_index (JR/slength @l_value))
-            (vreset! l_index (JR/invoke @l_value :jm_indexOf_2 (JR/aget* (JR/fget this :specialCharArray) 0) @l_lastIndex))
+        (JR/jwhile true false (< @l_index (JR/slength l_value))
+            (vreset! l_index (JR/invoke l_value :jm_indexOf_2 (JR/aget* (JR/fget this :specialCharArray) 0) @l_lastIndex))
             (if (not (== @l_index (JR/i32w (unchecked-negate (JR/c2i 1)))))
                 (do
-                (vreset! l_nextLine (JR/invoke @l_value :jm_substring_2 @l_lastIndex (JR/i32w (unchecked-subtract @l_index 1))))
+                (vreset! l_nextLine (JR/invoke l_value :jm_substring_2 @l_lastIndex (JR/i32w (unchecked-subtract @l_index 1))))
                 (JR/invoke @l_stringBuffer :jm_append_1 @l_nextLine)
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :NEW_LINE))
                 (vreset! l_lastIndex (JR/i32w (unchecked-add @l_index 1))))
                 (do
                 (JR/jbreak))))
-        (if (< @l_lastIndex (JR/slength @l_value))
+        (if (< @l_lastIndex (JR/slength l_value))
             (do
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_value :jm_substring_2 @l_lastIndex (JR/slength @l_value)))))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_value :jm_substring_2 @l_lastIndex (JR/slength l_value)))))
         (JR/to-string-of @l_stringBuffer)))
 (JR/signature 'AbSqlTableUtil :jm_convertNewLines_1 "Ljava/lang/String;" 'jm_convertNewLines_1)
 
     
 (defn jm_backupTable_1 [this p_abSqlTable]
-  (locking this (let [ l_abSqlTable (volatile! p_abSqlTable) l_tableName (volatile! nil) l_count (volatile! nil) l_sqlStatement (volatile! nil) l_path (volatile! nil) l_rset (volatile! nil) l_rsmd (volatile! nil) l_colNum (volatile! nil) l_QUERY_START (volatile! nil) l_stringBuffer (volatile! nil) l_outputStream (volatile! nil) l_value (volatile! nil) l_i (volatile! nil) l_sqlStatementLine (volatile! nil) l_e (volatile! nil)](JR/method
-        (vreset! l_tableName (JR/invoke @l_abSqlTable :jm_getTableName_0))
+  (locking this (let [ l_abSqlTable p_abSqlTable l_tableName (volatile! nil) l_count (volatile! nil) l_sqlStatement (volatile! nil) l_path (volatile! nil) l_rset (volatile! nil) l_rsmd (volatile! nil) l_colNum (volatile! nil) l_QUERY_START (volatile! nil) l_stringBuffer (volatile! nil) l_outputStream (volatile! nil) l_value (volatile! nil) l_i (volatile! nil) l_sqlStatementLine (volatile! nil) l_e (volatile! nil)](JR/method
+        (vreset! l_tableName (JR/invoke l_abSqlTable :jm_getTableName_0))
         (try (do
             (vreset! l_count 0)
             (vreset! l_sqlStatement (str (JR/s (JR/fget (JR/fget this :sqlStrings) :SELECT_ALL_FROM)) (JR/s @l_tableName)))
@@ -191,19 +191,19 @@
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                     (do
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :ERROR_CREATING)) (JR/s @l_path)) this (JR/fget this :METHOD_BACKUP_TABLE))))))
-            (vreset! l_rset (JR/invoke @l_abSqlTable :jm_executeSQLStatement_1 @l_sqlStatement))
+            (vreset! l_rset (JR/invoke l_abSqlTable :jm_executeSQLStatement_1 @l_sqlStatement))
             (vreset! l_rsmd (JR/invoke @l_rset :jm_getMetaData_0))
             (vreset! l_colNum (JR/invoke @l_rsmd :jm_getColumnCount_0))
             (vreset! l_QUERY_START (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/jvm-new java.lang.StringBuilder) :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :INSERT_INTO)) :jm_append_1 @l_tableName) :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :VALUES))))
             (vreset! l_stringBuffer (StringMaker/jnew_0))
-            (vreset! l_outputStream (JR/invoke this :jm_getOutputStream_2 @l_path @l_tableName))
+            (vreset! l_outputStream (AbSqlTableUtil/jm_getOutputStream_2 this @l_path @l_tableName))
             (JR/jwhile false false (JR/invoke @l_rset :jm_next_0)
                 (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 @l_QUERY_START)
                 (do (vreset! l_i 1)
                     (JR/jfor false false (< @l_i @l_colNum) (do (JR/vinc l_i 1 :int false))
                     (vreset! l_value (JR/invoke @l_rset :jm_getString_1 @l_i))
-                    (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_convertNewLines_1 @l_value))
+                    (JR/invoke @l_stringBuffer :jm_append_1 (AbSqlTableUtil/jm_convertNewLines_1 this @l_value))
                     (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :SINGLE_QUOTE_COMMA_SEP))))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_rset :jm_getString_1 @l_colNum))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :END))
@@ -224,11 +224,11 @@
 
     
 (defn jm_restoreTable_2 [this p_abSqlTable p_portion]
-  (locking this (let [ l_abSqlTable (volatile! p_abSqlTable) l_portion (volatile! p_portion) l_tableName (volatile! nil) l_path (volatile! nil) l_current (volatile! nil) l_backupFile (volatile! nil) l_bufferedLineReader (volatile! nil) l_size (volatile! nil) l_section (volatile! nil) l_start (volatile! nil) l_end (volatile! nil) l_stringBuffer (volatile! nil) l_line (volatile! nil) l_e (volatile! nil)](JR/method
-        (vreset! l_tableName (JR/invoke @l_abSqlTable :jm_getTableName_0))
+  (locking this (let [ l_abSqlTable p_abSqlTable l_portion p_portion l_tableName (volatile! nil) l_path (volatile! nil) l_current (volatile! nil) l_backupFile (volatile! nil) l_bufferedLineReader (volatile! nil) l_size (volatile! nil) l_section (volatile! nil) l_start (volatile! nil) l_end (volatile! nil) l_stringBuffer (volatile! nil) l_line (volatile! nil) l_e (volatile! nil)](JR/method
+        (vreset! l_tableName (JR/invoke l_abSqlTable :jm_getTableName_0))
         (try (do
             (vreset! l_path (str (JR/s (JR/scall 'URLGLOBALS :jm_getMainPath_0)) (JR/s (JR/fget (JR/scall 'PATH_GLOBALS :jm_getInstance_0) :BACKUP_PATH))))
-            (vreset! l_current (JR/invoke (JR/invoke @l_portion :jm_getCurrent_0) :jm_intValue_0))
+            (vreset! l_current (JR/invoke (JR/invoke l_portion :jm_getCurrent_0) :jm_intValue_0))
             (if (== @l_current 0)
                 (do
                 (if (JR/scall 'Directory :jm_create_1 (AbPath/jnew_1 @l_path))
@@ -239,7 +239,7 @@
             (vreset! l_backupFile (JR/scall 'AbFile :jm_createAbFile_2 @l_path (str (JR/s @l_tableName) (JR/s (JR/fget this :EXTENSION)))))
             (vreset! l_bufferedLineReader (BufferedLineReader/jnew_1 @l_backupFile))
             (vreset! l_size (JR/invoke @l_bufferedLineReader :jm_getSize_0))
-            (vreset! l_section (unchecked-add (JR/ldiv @l_size (JR/invoke (JR/invoke @l_portion :jm_getTotal_0) :jm_intValue_0)) 1))
+            (vreset! l_section (unchecked-add (JR/ldiv @l_size (JR/invoke (JR/invoke l_portion :jm_getTotal_0) :jm_intValue_0)) 1))
             (vreset! l_start (unchecked-multiply @l_section @l_current))
             (vreset! l_end (unchecked-add @l_start @l_section))
             (if (> @l_end @l_size)
@@ -261,7 +261,7 @@
                 (vreset! l_line (JR/invoke @l_bufferedLineReader :jm_readLine_0))
                 (if (> (JR/slength @l_line) 1)
                     (do
-                    (JR/invoke @l_abSqlTable :jm_executeSQLStatement_1 @l_line))))
+                    (JR/invoke l_abSqlTable :jm_executeSQLStatement_1 @l_line))))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :TABLE_LABEL))
             (JR/invoke @l_stringBuffer :jm_append_1 @l_tableName)

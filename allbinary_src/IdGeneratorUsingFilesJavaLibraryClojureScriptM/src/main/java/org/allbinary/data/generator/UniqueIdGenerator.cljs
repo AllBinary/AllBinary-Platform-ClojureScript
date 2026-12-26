@@ -50,11 +50,11 @@
 
     
 (defn jm_initialize_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_idData (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_value p_value l_idData (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :newFile) :jm_createNewFile_0)
             (vreset! l_idData (JR/invoke (JR/scall 'DataOutputStreamFactory :jm_getInstance_0) :jm_getInstanceForAbFile_1 (JR/fget this :newFile)))
-            (JR/invoke @l_idData :jm_writeLong_1 @l_value))
+            (JR/invoke @l_idData :jm_writeLong_1 l_value))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :IDLOGGING))
@@ -65,8 +65,8 @@
 
     
 (defn jm_setFile_2 [this p_filePathName p_name]
-  (locking this (let [ l_filePathName (volatile! p_filePathName) l_name (volatile! p_name)]
-        (JR/fset this :newFile (JR/scall 'AbFile :jm_createAbFile_1 @l_filePathName)))))
+  (locking this (let [ l_filePathName p_filePathName l_name p_name]
+        (JR/fset this :newFile (JR/scall 'AbFile :jm_createAbFile_1 l_filePathName)))))
 (JR/signature 'UniqueIdGenerator :jm_setFile_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_setFile_2)
 
     

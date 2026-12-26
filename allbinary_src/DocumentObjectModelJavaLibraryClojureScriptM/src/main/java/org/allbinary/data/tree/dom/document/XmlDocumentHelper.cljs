@@ -56,20 +56,24 @@
 
     
 (defn jm_init_2 [this p_indent p_ignoreDeclaration]
-  (locking this (let [ l_indent (volatile! p_indent) l_ignoreDeclaration (volatile! p_ignoreDeclaration)]
-        (JR/fset this :indent @l_indent)
-        (JR/fset this :ignoreDeclaration @l_ignoreDeclaration))))
+  (locking this (let [ l_indent p_indent l_ignoreDeclaration p_ignoreDeclaration]
+        (JR/fset this :indent l_indent)
+        (JR/fset this :ignoreDeclaration l_ignoreDeclaration))))
 (JR/signature 'XmlDocumentHelper :jm_init_2 "IZ" 'jm_init_2)
 
     
 (defn jm_createTransformer_2 [this p_indent p_ignoreDeclaration]
-  (let [ l_indent (volatile! p_indent) l_ignoreDeclaration (volatile! p_ignoreDeclaration) l_booleanFactory (volatile! nil) l_transformerFactory (volatile! nil) l_transformer (volatile! nil)]
+  (let [ l_indent p_indent l_ignoreDeclaration p_ignoreDeclaration l_booleanFactory (volatile! nil) l_transformerFactory (volatile! nil) l_e (volatile! nil) l_transformer (volatile! nil)]
         (vreset! l_booleanFactory (JR/scall 'BooleanFactory :jm_getInstance_0))
-        (vreset! l_transformerFactory (javax.xml.transform.TransformerFactory/newInstance))
-        (JR/invoke @l_transformerFactory :jm_setAttribute_2 (JR/fget this :INDENT_NUMBER) @l_indent)
+        (vreset! l_transformerFactory (JR/invoke (JR/scall 'XslHelper :jm_getInstance_0) :jm_newTransformerFactory_0))
+        (try (do
+            (JR/invoke @l_transformerFactory :jm_setAttribute_2 (JR/fget this :INDENT_NUMBER) l_indent))
+            (catch :default jt (let [je (JR/caught jt)] (cond
+                (JR/instance-of je java.lang.IllegalArgumentException) (do (vreset! l_e je)
+            nil) :else (throw jt)))))
         (vreset! l_transformer (JR/invoke @l_transformerFactory :jm_newTransformer_0))
         (JR/invoke @l_transformer :jm_setOutputProperty_2 javax.xml.transform.OutputKeys/ENCODING (JR/fget (JR/scall 'CharacterSetData :jm_getInstance_0) :UTF_8))
-        (JR/invoke @l_transformer :jm_setOutputProperty_2 javax.xml.transform.OutputKeys/OMIT_XML_DECLARATION (if @l_ignoreDeclaration (JR/fget @l_booleanFactory :YES) (JR/fget @l_booleanFactory :NO)))
+        (JR/invoke @l_transformer :jm_setOutputProperty_2 javax.xml.transform.OutputKeys/OMIT_XML_DECLARATION (if l_ignoreDeclaration (JR/fget @l_booleanFactory :YES) (JR/fget @l_booleanFactory :NO)))
         (JR/invoke @l_transformer :jm_setOutputProperty_2 javax.xml.transform.OutputKeys/INDENT (JR/fget @l_booleanFactory :YES))
         @l_transformer))
 (JR/signature 'XmlDocumentHelper :jm_createTransformer_2 "IZ" 'jm_createTransformer_2)
@@ -82,32 +86,32 @@
         (locking this
             (vreset! l_currentIndent (JR/fget this :indent))
             (vreset! l_currentIgnoreDeclaration (JR/fget this :ignoreDeclaration)))
-        (JR/invoke this :jm_createTransformer_2 @l_currentIndent @l_currentIgnoreDeclaration)))
+        (XmlDocumentHelper/jm_createTransformer_2 this @l_currentIndent @l_currentIgnoreDeclaration)))
 
     
 (defn jm_format_1 [this p_xmlString]
-  (let [ l_xmlString (volatile! p_xmlString)]
-        (JR/invoke this :jm_formatWithTransformer_2 @l_xmlString (JR/invoke this :jm_createTransformer_0))))
+  (let [ l_xmlString p_xmlString]
+        (JR/invoke this :jm_formatWithTransformer_2 l_xmlString (JR/invoke this :jm_createTransformer_0))))
 (JR/signature 'XmlDocumentHelper :jm_format_1 "Ljava/lang/String;" 'jm_format_1)
 
     
 (defn jm_formatWithTransformer_2 [this p_xmlString p_transformer]
-  (let [ l_xmlString (volatile! p_xmlString) l_transformer (volatile! p_transformer) l_src (volatile! nil) l_document (volatile! nil) l_out (volatile! nil)]
-        (vreset! l_src (InputSource/jnew_1 (JR/jvm-new java.io.StringReader @l_xmlString)))
+  (let [ l_xmlString p_xmlString l_transformer p_transformer l_src (volatile! nil) l_document (volatile! nil) l_out (volatile! nil)]
+        (vreset! l_src (InputSource/jnew_1 (JR/jvm-new java.io.StringReader l_xmlString)))
         (vreset! l_document (JR/invoke (JR/invoke (javax.xml.parsers.DocumentBuilderFactory/newInstance) :jm_newDocumentBuilder_0) :jm_parse_1 @l_src))
         (vreset! l_out (JR/jvm-new java.io.StringWriter))
-        (JR/invoke @l_transformer :jm_transform_2 (JR/jvm-new javax.xml.transform.dom.DOMSource @l_document) (JR/jvm-new javax.xml.transform.stream.StreamResult @l_out))
+        (JR/invoke l_transformer :jm_transform_2 (JR/jvm-new javax.xml.transform.dom.DOMSource @l_document) (JR/jvm-new javax.xml.transform.stream.StreamResult @l_out))
         (JR/to-string-of @l_out)))
 (JR/signature 'XmlDocumentHelper :jm_formatWithTransformer_2 "Ljava/lang/String;Ljavax/xml/transform/Transformer;" 'jm_formatWithTransformer_2)
 
     
 (defn jm_toString_1 [p_document]
-  (let [this nil l_document (volatile! p_document) l_domSource (volatile! nil) l_byteArrayOutputStream (volatile! nil) l_streamResult (volatile! nil) l_copyTransformerFactory (volatile! nil) l_copyTransformer (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_document p_document l_domSource (volatile! nil) l_byteArrayOutputStream (volatile! nil) l_streamResult (volatile! nil) l_copyTransformerFactory (volatile! nil) l_copyTransformer (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_domSource (JR/jvm-new javax.xml.transform.dom.DOMSource @l_document))
+            (vreset! l_domSource (JR/jvm-new javax.xml.transform.dom.DOMSource l_document))
             (vreset! l_byteArrayOutputStream (JR/jvm-new java.io.ByteArrayOutputStream))
             (vreset! l_streamResult (JR/jvm-new javax.xml.transform.stream.StreamResult @l_byteArrayOutputStream))
-            (vreset! l_copyTransformerFactory (javax.xml.transform.TransformerFactory/newInstance))
+            (vreset! l_copyTransformerFactory (JR/invoke (JR/scall 'XslHelper :jm_getInstance_0) :jm_newTransformerFactory_0))
             (vreset! l_copyTransformer (JR/invoke @l_copyTransformerFactory :jm_newTransformer_0))
             (JR/invoke @l_copyTransformer :jm_transform_2 @l_domSource @l_streamResult)
             (JR/jreturn (JR/to-string-of @l_byteArrayOutputStream)))

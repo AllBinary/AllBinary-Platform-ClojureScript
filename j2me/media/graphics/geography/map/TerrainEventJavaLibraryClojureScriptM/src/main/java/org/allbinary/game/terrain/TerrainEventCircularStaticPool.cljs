@@ -54,9 +54,9 @@
 
     
 (defn jm_getNext_1 [this p_basicTerrainInfo]
-  (locking this (let [ l_basicTerrainInfo (volatile! p_basicTerrainInfo) l_trackingEvent (volatile! nil)]
+  (locking this (let [ l_basicTerrainInfo p_basicTerrainInfo l_trackingEvent (volatile! nil)]
         (vreset! l_trackingEvent (JR/invoke (JR/fget this :EVENT_POOL) :jm_getNextInstance_0))
-        (JR/invoke @l_trackingEvent :jm_setBasicTerrainInfoForCircularStaticPool_1 @l_basicTerrainInfo)
+        (JR/invoke @l_trackingEvent :jm_setBasicTerrainInfoForCircularStaticPool_1 l_basicTerrainInfo)
         @l_trackingEvent)))
 (JR/signature 'TerrainEventCircularStaticPool :jm_getNext_1 "Lorg/allbinary/game/terrain/BasicTerrainInfo;" 'jm_getNext_1)
 

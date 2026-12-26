@@ -137,10 +137,10 @@
 
     
 (defn jinit_1 [this p_eventHandlerName]
-  (let [ l_eventHandlerName (volatile! p_eventHandlerName)]
+  (let [ l_eventHandlerName p_eventHandlerName]
     nil (jinitfields this)
-        (JR/fset this :eventHandlerName @l_eventHandlerName)
-        (JR/invoke this :jm_initNextId_0)
+        (JR/fset this :eventHandlerName l_eventHandlerName)
+        (UserEmailEventNameData/jm_initNextId_0 this)
         (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_put_2 (JR/fget this :eventHandlerName) this))
   this)
 
@@ -155,14 +155,14 @@
 
     
 (defn jm_isEvent_1 [this p_userEmailEventNameString]
-  (let [ l_userEmailEventNameString (volatile! p_userEmailEventNameString)]
-        (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_containsKey_1 @l_userEmailEventNameString)))
+  (let [ l_userEmailEventNameString p_userEmailEventNameString]
+        (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_containsKey_1 l_userEmailEventNameString)))
 (JR/signature 'UserEmailEventNameData :jm_isEvent_1 "Ljava/lang/String;" 'jm_isEvent_1)
 
     
 (defn jm_getInstance_1 [p_userEmailEventNameString]
-  (locking (JR/the-ns 'UserEmailEventNameData) (let [this nil l_userEmailEventNameString (volatile! p_userEmailEventNameString) l_userEmailEventNameData (volatile! nil)]
-        (vreset! l_userEmailEventNameData (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_get_1 @l_userEmailEventNameString))
+  (locking (JR/the-ns 'UserEmailEventNameData) (let [this nil l_userEmailEventNameString p_userEmailEventNameString l_userEmailEventNameData (volatile! nil)]
+        (vreset! l_userEmailEventNameData (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_get_1 l_userEmailEventNameString))
         (if (nil? @l_userEmailEventNameData)
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception)))

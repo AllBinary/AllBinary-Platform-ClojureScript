@@ -49,11 +49,11 @@
 
     
 (defn jm_initialize_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_vector (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_value p_value l_vector (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_vector (BasicArrayListD/jnew_0))
             (JR/invoke @l_vector :jm_add_1 (JR/fget this :name))
-            (JR/invoke @l_vector :jm_add_1 (JR/to-string-of (JR/s @l_value)))
+            (JR/invoke @l_vector :jm_add_1 (JR/to-string-of (JR/s l_value)))
             (JR/invoke (JR/fget this :idGeneratorEntity) :jm_insert_1 @l_vector))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -65,8 +65,8 @@
 
     
 (defn jm_setFile_2 [this p_filePathName p_name]
-  (locking this (let [ l_filePathName (volatile! p_filePathName) l_name (volatile! p_name)]
-        (JR/fset this :name @l_name))))
+  (locking this (let [ l_filePathName p_filePathName l_name p_name]
+        (JR/fset this :name l_name))))
 (JR/signature 'UniqueIdGenerator :jm_setFile_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_setFile_2)
 
     

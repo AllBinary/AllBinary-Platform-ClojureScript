@@ -41,8 +41,8 @@
 
     
 (defn jinit_1 [this p_highScoresCanvas]
-  (let [ l_highScoresCanvas (volatile! p_highScoresCanvas)]
-        (HighScoresCanvasInputProcessor/jinit_1 this @l_highScoresCanvas) (jinitfields this))
+  (let [ l_highScoresCanvas p_highScoresCanvas]
+        (HighScoresCanvasInputProcessor/jinit_1 this l_highScoresCanvas) (jinitfields this))
   this)
 
 (defn jnew_1 [p_highScoresCanvas ]
@@ -50,8 +50,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :fontHeight (JR/invoke @l_font :jm_getHeight_0))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
 (JR/signature 'HighScoresCanvasLevelChangeInputProcessor :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
@@ -86,11 +86,11 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_width (volatile! nil) l_topScoresWidth (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
+  (let [ l_graphics p_graphics l_width (volatile! nil) l_topScoresWidth (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
         (vreset! l_width (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastWidth_0))
-        (vreset! l_topScoresWidth (JR/ishr (JR/invoke (JR/invoke @l_graphics :jm_getFont_0) :jm_stringWidth_1 (JR/fget this :INSTRUCTIONS)) 1))
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :INSTRUCTIONS) (JR/i32w (unchecked-subtract (JR/ishr @l_width 1) @l_topScoresWidth)) (JR/i32w (unchecked-multiply (JR/fget this :fontHeight) 2)) (JR/fget this :anchor))))
+        (vreset! l_topScoresWidth (JR/ishr (JR/invoke (JR/invoke l_graphics :jm_getFont_0) :jm_stringWidth_1 (JR/fget this :INSTRUCTIONS)) 1))
+        (JR/invoke l_graphics :jm_drawString_4 (JR/fget this :INSTRUCTIONS) (JR/i32w (unchecked-subtract (JR/ishr @l_width 1) @l_topScoresWidth)) (JR/i32w (unchecked-multiply (JR/fget this :fontHeight) 2)) (JR/fget this :anchor))))
 (JR/signature 'HighScoresCanvasLevelChangeInputProcessor :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

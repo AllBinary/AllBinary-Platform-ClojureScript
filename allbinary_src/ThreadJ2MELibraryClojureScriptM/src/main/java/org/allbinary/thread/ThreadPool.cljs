@@ -58,11 +58,11 @@
 
     
 (defn jinit_3 [this p_poolName p_numThreads p_priority]
-  (let [ l_poolName (volatile! p_poolName) l_numThreads (volatile! p_numThreads) l_priority (volatile! p_priority)]
+  (let [ l_poolName p_poolName l_numThreads p_numThreads l_priority p_priority]
     nil (jinitfields this)
-        (JR/fset this :poolName @l_poolName)
-        (JR/fset this :priority @l_priority)
-        (JR/fset this :numThreads @l_numThreads))
+        (JR/fset this :poolName l_poolName)
+        (JR/fset this :priority l_priority)
+        (JR/fset this :numThreads l_numThreads))
   this)
 
 (defn jnew_3 [p_poolName p_numThreads p_priority ]
@@ -89,12 +89,12 @@
 
     
 (defn jm_runTaskWithPriority_1 [this p_task]
-  (let [ l_task (volatile! p_task) l_size (volatile! nil) l_runnable (volatile! nil) l_lowerPriorityRunnable (volatile! nil) l_index (volatile! nil)]
+  (let [ l_task p_task l_size (volatile! nil) l_runnable (volatile! nil) l_lowerPriorityRunnable (volatile! nil) l_index (volatile! nil)]
         (locking this
             (if (not (JR/fget this :isAlive))
                 (do
                 (JR/invoke this :jm_init_0)))
-            (if (some? @l_task)
+            (if (some? l_task)
                 (do
                 (vreset! l_size (JR/invoke (JR/fget this :taskQueue) :jm_size_0))
                 (vreset! l_runnable nil)
@@ -102,29 +102,29 @@
                 (do (vreset! l_index 0)
                     (JR/jfor true false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                     (vreset! l_runnable (JR/invoke (JR/fget this :taskQueue) :jm_get_1 @l_index))
-                    (if (> (JR/invoke @l_runnable :jm_getPriority_0) (JR/invoke @l_task :jm_getPriority_0))
+                    (if (> (JR/invoke @l_runnable :jm_getPriority_0) (JR/invoke l_task :jm_getPriority_0))
                         (do
                         (vreset! l_lowerPriorityRunnable @l_runnable)
                         (JR/jbreak)))))
                 (if (JR/eq @l_lowerPriorityRunnable (JR/fget (JR/fget this :threadObjectUtil) :NULL_PRIORITY_RUNNABLE))
                     (do
-                    (JR/invoke (JR/fget this :taskQueue) :jm_add_1 @l_task))
+                    (JR/invoke (JR/fget this :taskQueue) :jm_add_1 l_task))
                     (do
                     (vreset! l_index (JR/invoke (JR/fget this :taskQueue) :jm_indexOf_1 @l_lowerPriorityRunnable))
-                    (JR/invoke (JR/fget this :taskQueue) :jm_addAt_2 @l_index @l_task)))
+                    (JR/invoke (JR/fget this :taskQueue) :jm_addAt_2 @l_index l_task)))
                 (JR/invoke this :jm_notify_0))))))
 (JR/signature 'ThreadPool :jm_runTaskWithPriority_1 "Lorg/allbinary/thread/PriorityRunnable;" 'jm_runTaskWithPriority_1)
 
     
 (defn jm_runTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
+  (let [ l_task p_task]
         (locking this
             (if (not (JR/fget this :isAlive))
                 (do
                 (JR/invoke this :jm_init_0)))
-            (if (some? @l_task)
+            (if (some? l_task)
                 (do
-                (JR/invoke (JR/fget this :taskQueue) :jm_add_1 @l_task)
+                (JR/invoke (JR/fget this :taskQueue) :jm_add_1 l_task)
                 (JR/invoke this :jm_notify_0))))))
 (JR/signature 'ThreadPool :jm_runTask_1 "Ljava/lang/Runnable;" 'jm_runTask_1)
 
@@ -194,13 +194,13 @@
 
     
 (defn jm_startTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
+  (let [ l_task p_task]
         nil))
 (JR/signature 'ThreadPool :jm_startTask_1 "Ljava/lang/Runnable;" 'jm_startTask_1)
 
     
 (defn jm_completedTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
+  (let [ l_task p_task]
         nil))
 (JR/signature 'ThreadPool :jm_completedTask_1 "Ljava/lang/Runnable;" 'jm_completedTask_1)
 

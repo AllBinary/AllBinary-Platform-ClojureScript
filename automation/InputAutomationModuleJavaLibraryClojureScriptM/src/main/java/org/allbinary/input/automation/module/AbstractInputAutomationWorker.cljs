@@ -42,7 +42,7 @@
 
     
 (defn jinit_1 [this p_inputAutomationActionInterface]
-  (let [ l_inputAutomationActionInterface (volatile! p_inputAutomationActionInterface)]
+  (let [ l_inputAutomationActionInterface p_inputAutomationActionInterface]
     nil (jinitfields this)
         nil)
   this)
@@ -52,7 +52,7 @@
 
     
 (defn jm_setThread_1 [this p_thread]
-  (let [ l_thread (volatile! p_thread)]
+  (let [ l_thread p_thread]
         nil))
 (JR/signature 'AbstractInputAutomationWorker :jm_setThread_1 "Ljava/lang/Thread;" 'jm_setThread_1)
 
@@ -63,8 +63,8 @@
 
     
 (defn jm_setRunning_1 [this p_running]
-  (locking this (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running))))
+  (locking this (let [ l_running p_running]
+        (JR/fset this :running l_running))))
 (JR/signature 'AbstractInputAutomationWorker :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
@@ -127,8 +127,8 @@
 
     
 (defn jm_setInputAutomationActionInterface_1 [this p_inputAutomationActionInterface]
-  (let [ l_inputAutomationActionInterface (volatile! p_inputAutomationActionInterface)]
-        (JR/fset this :inputAutomationActionInterface @l_inputAutomationActionInterface)))
+  (let [ l_inputAutomationActionInterface p_inputAutomationActionInterface]
+        (JR/fset this :inputAutomationActionInterface l_inputAutomationActionInterface)))
 (JR/signature 'AbstractInputAutomationWorker :jm_setInputAutomationActionInterface_1 "Lorg/allbinary/input/automation/module/InputAutomationActionInterface;" 'jm_setInputAutomationActionInterface_1)
 
     
@@ -138,8 +138,8 @@
 
     
 (defn jm_setCaptureWorker_1 [this p_captureWorkerInterface]
-  (let [ l_captureWorkerInterface (volatile! p_captureWorkerInterface)]
-        (JR/fset this :captureWorkerInterface @l_captureWorkerInterface)))
+  (let [ l_captureWorkerInterface p_captureWorkerInterface]
+        (JR/fset this :captureWorkerInterface l_captureWorkerInterface)))
 (JR/signature 'AbstractInputAutomationWorker :jm_setCaptureWorker_1 "Lorg/allbinary/input/media/image/capture/CaptureWorkerInterface;" 'jm_setCaptureWorker_1)
 
     
@@ -149,8 +149,8 @@
 
     
 (defn jm_setImageComparisonWorker_1 [this p_imageComparisonWorker]
-  (let [ l_imageComparisonWorker (volatile! p_imageComparisonWorker)]
-        (JR/fset this :imageComparisonWorker @l_imageComparisonWorker)))
+  (let [ l_imageComparisonWorker p_imageComparisonWorker]
+        (JR/fset this :imageComparisonWorker l_imageComparisonWorker)))
 (JR/signature 'AbstractInputAutomationWorker :jm_setImageComparisonWorker_1 "Lorg/allbinary/media/image/comparison/ImageComparisonWorker;" 'jm_setImageComparisonWorker_1)
 
     
@@ -160,8 +160,8 @@
 
     
 (defn jm_setMotionRectanglesWorker_1 [this p_motionRectanglesWorker]
-  (let [ l_motionRectanglesWorker (volatile! p_motionRectanglesWorker)]
-        (JR/fset this :motionRectanglesWorker @l_motionRectanglesWorker)))
+  (let [ l_motionRectanglesWorker p_motionRectanglesWorker]
+        (JR/fset this :motionRectanglesWorker l_motionRectanglesWorker)))
 (JR/signature 'AbstractInputAutomationWorker :jm_setMotionRectanglesWorker_1 "Lorg/allbinary/media/image/comparison/motion/MotionRectanglesWorker;" 'jm_setMotionRectanglesWorker_1)
 
 

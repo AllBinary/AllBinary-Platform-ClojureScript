@@ -49,13 +49,13 @@
 
     
 (defn jm_onDownGameKeyEvent_1 [this p_gameKeyEvent]
-  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (locking this (let [ l_gameKeyEvent p_gameKeyEvent]
         nil)))
 (JR/signature 'NoPlayerGameInput :jm_onDownGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onDownGameKeyEvent_1)
 
     
 (defn jm_onUpGameKeyEvent_1 [this p_gameKeyEvent]
-  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (locking this (let [ l_gameKeyEvent p_gameKeyEvent]
         nil)))
 (JR/signature 'NoPlayerGameInput :jm_onUpGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onUpGameKeyEvent_1)
 

@@ -35,14 +35,14 @@
 
     
 (defn jm_createPool_1 [p_id]
-  (let [this nil l_id (volatile! p_id)]
-        (MotionEventCircularPool/jnew_1 @l_id)))
+  (let [this nil l_id p_id]
+        (MotionEventCircularPool/jnew_1 l_id)))
 
     
 (defn jinit_1 [this p_id]
-  (let [ l_id (volatile! p_id)]
+  (let [ l_id p_id]
     nil (jinitfields this)
-        (JR/invoke (JR/fget this :eventPool) :jm_initAllBinaryEventCircularPool_1 (MotionEventFactory/jnew_2 (JR/fget this :eventPool) @l_id)))
+        (JR/invoke (JR/fget this :eventPool) :jm_initAllBinaryEventCircularPool_1 (MotionEventFactory/jnew_2 (JR/fget this :eventPool) l_id)))
   this)
 
 (defn jnew_1 [p_id ]
@@ -50,8 +50,8 @@
 
     
 (defn jm_getInstance_1 [this p_motionGestureInput]
-  (locking this (let [ l_motionGestureInput (volatile! p_motionGestureInput)]
-        (JR/invoke (JR/fget this :eventPool) :jm_getInstance_1 (JR/i32w (unchecked-subtract (JR/invoke @l_motionGestureInput :jm_getId_0) (JR/fget this :MIN)))))))
+  (locking this (let [ l_motionGestureInput p_motionGestureInput]
+        (JR/invoke (JR/fget this :eventPool) :jm_getInstance_1 (JR/i32w (unchecked-subtract (JR/invoke l_motionGestureInput :jm_getId_0) (JR/fget this :MIN)))))))
 (JR/signature 'MotionEventCircularPool :jm_getInstance_1 "Lorg/allbinary/input/motion/gesture/MotionGestureInput;" 'jm_getInstance_1)
 
 

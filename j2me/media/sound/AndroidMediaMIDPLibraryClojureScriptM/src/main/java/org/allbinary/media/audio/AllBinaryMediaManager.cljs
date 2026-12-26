@@ -55,7 +55,7 @@
 
     
 (defn jm_setMuted_1 [p_aMuted]
-  (let [this nil l_aMuted (volatile! p_aMuted)]
+  (let [this nil l_aMuted p_aMuted]
         nil))
 
     
@@ -65,26 +65,26 @@
 
     
 (defn jm_init_1 [p_soundsFactoryInterface]
-  (let [this nil l_soundsFactoryInterface (volatile! p_soundsFactoryInterface) l_logUtil (volatile! nil) l_commonString (volatile! nil)]
+  (let [this nil l_soundsFactoryInterface p_soundsFactoryInterface l_logUtil (volatile! nil) l_commonString (volatile! nil)]
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (vreset! l_commonString (JR/scall 'CommonStrings :jm_getInstance_0))
         (JR/invoke @l_logUtil :jm_putF_3 (JR/fget @l_commonString :START) (AllBinaryMediaManager/jstatic_THIS) (JR/fget @l_commonString :INIT))
-        (AllBinaryMediaManager/jm_shutdown_1 @l_soundsFactoryInterface)
+        (AllBinaryMediaManager/jm_shutdown_1 l_soundsFactoryInterface)
         (JR/invoke (JR/scall 'ProgressCanvasFactory :jm_getInstance_0) :jm_addNormalPortion_2 50 "Media Manager")
         (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_gc_0)
-        (JR/invoke (Sounds/jnew_1 @l_soundsFactoryInterface) :jm_init_0)
+        (JR/invoke (Sounds/jnew_1 l_soundsFactoryInterface) :jm_init_0)
         (JR/invoke @l_logUtil :jm_putF_3 (JR/fget @l_commonString :END) (AllBinaryMediaManager/jstatic_THIS) (JR/fget @l_commonString :INIT))))
 
     
 (defn jm_shutdown_1 [p_soundsFactoryInterface]
-  (let [this nil l_soundsFactoryInterface (volatile! p_soundsFactoryInterface) l_logUtil (volatile! nil) l_commonString (volatile! nil) l_soundInterfaceArray (volatile! nil) l_player (volatile! nil) l_player2 (volatile! nil) l_androidMediaPlayerWrapper (volatile! nil) l_i (volatile! nil)]
+  (let [this nil l_soundsFactoryInterface p_soundsFactoryInterface l_logUtil (volatile! nil) l_commonString (volatile! nil) l_soundInterfaceArray (volatile! nil) l_player (volatile! nil) l_player2 (volatile! nil) l_androidMediaPlayerWrapper (volatile! nil) l_i (volatile! nil)]
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (vreset! l_commonString (JR/scall 'CommonStrings :jm_getInstance_0))
         (JR/invoke @l_logUtil :jm_putF_3 (JR/fget @l_commonString :START) (AllBinaryMediaManager/jstatic_THIS) "shutdown")
-        (if (JR/invoke @l_soundsFactoryInterface :jm_isInitialized_0)
+        (if (JR/invoke l_soundsFactoryInterface :jm_isInitialized_0)
             (do
-            (JR/invoke (Sounds/jnew_1 @l_soundsFactoryInterface) :jm_stopAll_0)
-            (vreset! l_soundInterfaceArray (JR/invoke @l_soundsFactoryInterface :jm_getSoundInterfaceArray_0))
+            (JR/invoke (Sounds/jnew_1 l_soundsFactoryInterface) :jm_stopAll_0)
+            (vreset! l_soundInterfaceArray (JR/invoke l_soundsFactoryInterface :jm_getSoundInterfaceArray_0))
             (vreset! l_player nil)
             (vreset! l_player2 nil)
             (vreset! l_androidMediaPlayerWrapper nil)
@@ -102,21 +102,21 @@
                             (JR/invoke (JR/scall 'MediaPlayerUtil :jm_getInstance_0) :jm_waitForMediaPlayer_1 (JR/invoke @l_androidMediaPlayerWrapper :jm_getMediaPlayer_0)))
                             (do
                             (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Unknown Property Player: ") (JR/s (JR/class-name @l_player)))))))))))))
-            (JR/invoke (Sounds/jnew_1 @l_soundsFactoryInterface) :jm_closeAll_0)
+            (JR/invoke (Sounds/jnew_1 l_soundsFactoryInterface) :jm_closeAll_0)
             (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_gc_0)
-            (JR/invoke @l_soundsFactoryInterface :jm_setInitialized_1 false)
+            (JR/invoke l_soundsFactoryInterface :jm_setInitialized_1 false)
             (AllBinaryMediaManager/jstatic_set_mostUsedTotal 0)))
         (JR/invoke @l_logUtil :jm_putF_3 (JR/fget @l_commonString :START) (AllBinaryMediaManager/jstatic_THIS) "shutdown")))
 
     
 (defn jm_createPlayer_1 [p_resource]
-  (let [this nil l_resource (volatile! p_resource) l_logUtil (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_resource p_resource l_logUtil (volatile! nil) l_e (volatile! nil)](JR/method
         (JR/ginc (fn [] (AllBinaryMediaManager/jstatic_mostUsedTotal)) (fn [v] (AllBinaryMediaManager/jstatic_set_mostUsedTotal v)) 1 :int false)
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (if (JR/invoke (JR/scall 'Features :jm_getInstance_0) :jm_isFeature_1 (JR/fget (JR/scall 'GameFeatureFactory :jm_getInstance_0) :SOUND))
             (do
             (try (do
-                (JR/jreturn (AndroidMediaPlayerWrapper/jnew_1 @l_resource)))
+                (JR/jreturn (AndroidMediaPlayerWrapper/jnew_1 l_resource)))
                 (catch :default jt (let [je (JR/caught jt)] (cond
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
                 (JR/invoke @l_logUtil :jm_put_4 (str (JR/s (str (JR/s "Could not create AndroidMediaPlayerWrapper using NoPlayer at ") (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :TOTAL_LABEL)))) (JR/s (AllBinaryMediaManager/jstatic_mostUsedTotal))) (AllBinaryMediaManager/jstatic_THIS) "createPlayer" @l_e)
@@ -126,12 +126,12 @@
 
     
 (defn jm_createPlayerFromInputStream_2 [p_stream p_type]
-  (let [this nil l_stream (volatile! p_stream) l_type (volatile! p_type)]
+  (let [this nil l_stream p_stream l_type p_type]
         (JR/jthrow (MediaException/jnew_1 "No Input Stream Player"))))
 
     
 (defn jm_playTone_3 [p_frequency p_time p_volume]
-  (locking (JR/the-ns 'AllBinaryMediaManager) (let [this nil l_frequency (volatile! p_frequency) l_time (volatile! p_time) l_volume (volatile! p_volume)]
+  (locking (JR/the-ns 'AllBinaryMediaManager) (let [this nil l_frequency p_frequency l_time p_time l_volume p_volume]
         (JR/jthrow (MediaException/jnew_1 "No Tone Player")))))
 
     
